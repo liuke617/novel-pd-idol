@@ -38,7 +38,6 @@
   html[data-theme="dark"] .circle-btn{background:rgba(28,34,44,.85);border-color:rgba(210,173,108,.42);color:#d8deea}
   .circle-btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
 
-  /* 封面 */
   .cover-page{min-height:100vh;max-width:500px;margin:0 auto;padding:78px 26px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .cover-badge{display:inline-block;padding:6px 18px;border:1px solid rgba(156,116,56,.5);color:var(--gold);font-family:var(--sans);font-size:12.5px;letter-spacing:1.6px;background:rgba(255,255,255,.35);margin-bottom:40px}
   html[data-theme="dark"] .cover-badge{background:rgba(255,255,255,.04)}
@@ -52,7 +51,6 @@
   html[data-theme="dark"] .cover-btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
   .cover-note{font-family:var(--sans);font-size:12px;letter-spacing:1px;color:var(--muted);opacity:.85}
 
-  /* 阅读页 */
   .reader-layout{display:flex;min-height:100vh}
   .sidebar{width:250px;height:100vh;position:sticky;top:0;background:var(--sidebar);color:#cbd5e1;overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;z-index:70;font-family:var(--sans)}
   .sidebar-header{padding:22px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -67,13 +65,12 @@
   .reader{width:100%;max-width:680px;margin:0 auto;padding:54px 26px 96px}
   .chapter-label{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:1px;margin-bottom:26px}
 
-  /* 正文：更稳的思源宋体 + 深墨色 + 适当加深，不靠生硬描边 */
   .chapter-content{font-family:var(--serif);font-weight:500;font-size:var(--reader-size);line-height:var(--reader-lh);color:var(--ink);letter-spacing:.3px}
   .chapter-content>p{margin:0 0 1.22em 0;word-break:break-word;text-shadow:0 0 .25px currentColor}
   html[data-theme="dark"] .chapter-content>p{text-shadow:0 0 .3px currentColor}
 
   .chapter-footer{max-width:680px;width:100%;margin:0 auto 72px;padding:0 26px;display:flex;justify-content:space-between;gap:12px;font-family:var(--sans)}
-  .footer-btn{padding:9px 15px;border-radius:9px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.62);color:var(--ink);font-size:13px;cursor:pointer}
+  .footer-btn{padding:9px 15px;border-radius:9px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.62);color:var(--ink);font-size:13px;cursor:pointer;text-align:center;text-decoration:none}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
   /* 系统浅蓝屏 */
@@ -205,6 +202,55 @@
   .sns-text{padding:0 13px 11px;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;font-family:var(--serif)}
   .sns-media{margin:0 13px 11px;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#1f2d42,#3c5a7a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px}
   .sns-foot{padding:9px 13px 12px;border-top:1px solid rgba(0,0,0,.07);display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+
+  /* Weverse */
+  .weverse-window{margin:26px 0;border-radius:14px;background:#fff;border:1px solid rgba(110,95,160,.2);overflow:hidden;font-family:var(--sans);color:#1e232c}
+  html[data-theme="dark"] .weverse-window{background:#1d222c;color:#e4e8f0;border-color:rgba(255,255,255,.12)}
+  .wv-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.06)}
+  html[data-theme="dark"] .wv-head{border-color:rgba(255,255,255,.08)}
+  .wv-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8c7ae6,#5f8fe8);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .wv-artist{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .wv-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#6b5bd2;color:#fff}
+  .wv-group{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .wv-body{padding:13px 15px;font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap}
+  .wv-media{margin:0 15px 12px;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#2b3550,#4b6388);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;font-family:var(--sans)}
+  .wv-comments{border-top:1px solid rgba(0,0,0,.07);padding:11px 14px 13px;background:#f8f7fc;display:flex;flex-direction:column;gap:9px;font-family:var(--sans)}
+  html[data-theme="dark"] .wv-comments{background:#171b24;border-color:rgba(255,255,255,.08)}
+  .wv-comment{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5}
+  .wv-c-avatar{width:24px;height:24px;border-radius:50%;background:#d6d0f0;color:#4a3d78;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .wv-c-body{flex:1}
+  .wv-c-name{font-size:11.5px;color:var(--muted);font-weight:600}
+  .wv-c-text{color:var(--ink)}
+  .wv-c-like{font-size:11px;color:#8a6b9c;margin-left:5px}
+
+  /* X (Twitter) */
+  .x-window{margin:26px 0;border-radius:14px;background:#fff;border:1px solid rgba(20,30,50,.14);overflow:hidden;font-family:var(--sans);color:#0f1419}
+  html[data-theme="dark"] .x-window{background:#15181e;color:#e7e9ea;border-color:rgba(255,255,255,.14)}
+  .x-head{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+  .x-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1d9bf0,#536471);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .x-user{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:5px}
+  .x-verified{font-size:12px;color:#1d9bf0}
+  .x-handle{font-size:12px;color:#536471}
+  html[data-theme="dark"] .x-handle{color:#8b98a5}
+  .x-text{padding:2px 14px 10px;font-size:14.5px;line-height:1.65;color:inherit;white-space:pre-wrap;font-family:var(--sans)}
+  .x-media{margin:0 14px 10px;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#141a24,#32405a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px}
+  .x-foot{display:flex;gap:18px;padding:10px 14px 12px;border-top:1px solid rgba(0,0,0,.07);font-size:12.5px;color:#536471;font-family:var(--sans)}
+  html[data-theme="dark"] .x-foot{border-color:rgba(255,255,255,.1);color:#8b98a5}
+
+  /* Wlive */
+  .wlive-window{margin:28px 0;border-radius:16px;overflow:hidden;background:#12151c;color:#e9edf5;border:1px solid rgba(255,255,255,.12);font-family:var(--sans);box-shadow:0 8px 26px rgba(0,0,0,.28)}
+  .wlive-top{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#1a1f2b;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px}
+  .wlive-live{display:inline-flex;align-items:center;gap:5px;background:#e52b2b;color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:4px}
+  .wlive-title{font-size:14px;font-weight:700;padding:10px 14px 2px;color:#fff}
+  .wlive-sub{font-size:11.5px;color:#98a2b3;padding:0 14px 10px}
+  .wlive-screen{margin:0 12px 10px;aspect-ratio:16/9;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2c3448,#11141b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#cbd5e1;font-size:12.5px;border:1px solid rgba(255,255,255,.06)}
+  .wlive-chat{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;background:#10131a;max-height:280px;overflow-y:auto}
+  .wlive-c{font-size:13px;line-height:1.5;color:#cbd5e1;word-break:break-word}
+  .wlive-c-user{color:#7fb3e8;font-weight:600;margin-right:5px}
+  .wlive-c-like{font-size:10.5px;color:#6b7688;margin-left:6px}
+  .wlive-artist{font-size:13.5px;line-height:1.55;color:#fff;background:rgba(127,179,232,.16);border-left:3px solid #7fb3e8;padding:7px 10px;border-radius:6px}
+  .wlive-artist-name{color:#9ac6f2;font-weight:700;margin-right:6px}
+  .wlive-sys{font-size:11.5px;color:#8d95a5;text-align:center}
 
   /* 抽屉设置 */
   .overlay{display:none;position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:80}
@@ -413,9 +459,65 @@ function renderSns(lines){
   });
   return `<div class="sns-window"><div class="sns-head"><div class="sns-avatar">${escapeHtml(user.slice(0,1))}</div><div><div class="sns-user">${escapeHtml(user)}</div><div class="sns-handle">${escapeHtml(handle)}</div></div></div><div class="sns-text">${escapeHtml(textLines.join("\n"))}</div>${media?`<div class="sns-media">📷 图片</div>`:""}<div class="sns-foot"><span>♥ ${escapeHtml(likes)}</span><span>💬 ${escapeHtml(comments)}</span></div></div>`;
 }
+function renderWeverse(lines){
+  const raw=lines.map(l=>l.trim()).filter(Boolean);
+  let artist="艺人",group="Weverse",body=[],media=false,comments=[];
+  raw.forEach((line,i)=>{
+    if(i===0&&line.includes("|")){const p=splitParts(line);artist=p[0]||artist;if(p[1])group=p[1];return;}
+    if(/^\[(图片|照片)\]|^（图片）/.test(line)){media=true;return;}
+    if(line.startsWith("-")){
+      const c=line.replace(/^-\s*/,""),p=splitParts(c);
+      if(p.length>=3)comments.push({user:p[0],text:p[1],like:p[2]});
+      else if(p.length===2)comments.push({user:p[0],text:p[1],like:""});
+      else comments.push({user:"粉丝",text:c,like:""});
+    }else body.push(line);
+  });
+  const cHtml=comments.map(c=>`<div class="wv-comment"><div class="wv-c-avatar">${escapeHtml(c.user.slice(0,1)||"粉")}</div><div class="wv-c-body"><div class="wv-c-name">${escapeHtml(c.user)}</div><div class="wv-c-text">${escapeHtml(c.text)}${c.like?`<span class="wv-c-like">♥ ${escapeHtml(c.like)}</span>`:""}</div></div></div>`).join("");
+  return `<div class="weverse-window"><div class="wv-head"><div class="wv-avatar">${escapeHtml(artist.slice(0,1))}</div><div><div class="wv-artist">${escapeHtml(artist)} <span class="wv-badge">ARTIST</span></div><div class="wv-group">${escapeHtml(group)} · Weverse</div></div></div><div class="wv-body">${escapeHtml(body.join("\n"))}</div>${media?`<div class="wv-media">📷 图片</div>`:""}${comments.length?`<div class="wv-comments">${cHtml}</div>`:""}</div>`;
+}
+function renderX(lines){
+  const raw=lines.map(l=>l.trim()).filter(Boolean);
+  let user="The Dawn 官方",handle="@TheDawn_Official",stats="💬 1.2万   🔁 3.4万   ♥ 8.9万",text=[],media=false;
+  raw.forEach((line,i)=>{
+    if(i===0&&line.includes("|")){
+      const p=splitParts(line);user=p[0]||user;if(p[1])handle=p[1];if(p[2])stats=p[2];return;
+    }
+    if(/^\[(图片|照片)\]|^（图片）/.test(line)){media=true;return;}
+    text.push(line);
+  });
+  return `<div class="x-window"><div class="x-head"><div class="x-avatar">${escapeHtml(user.slice(0,1))}</div><div><div class="x-user">${escapeHtml(user)} <span class="x-verified">✔</span></div><div class="x-handle">${escapeHtml(handle)}</div></div></div><div class="x-text">${escapeHtml(text.join("\n"))}</div>${media?`<div class="x-media">🖼 媒体预览</div>`:""}<div class="x-foot">${escapeHtml(stats)}</div></div>`;
+}
+function renderWlive(lines){
+  const raw=lines.map(l=>l.trim()).filter(Boolean);
+  let title="Weverse Live",sub="LIVE 直播",viewers="",chat=[];
+  raw.forEach((line,i)=>{
+    if(i===0){
+      const p=splitParts(line);title=p[0]||title;if(p[1])sub=p[1];if(p[2])viewers=p[2];return;
+    }
+    if(line.startsWith("-")){
+      const c=line.replace(/^-\s*/,""),p=splitParts(c);
+      if(p.length>=3)chat.push({type:"fan",user:p[0],text:p[1],like:p[2]});
+      else if(p.length===2)chat.push({type:"fan",user:p[0],text:p[1],like:""});
+      else chat.push({type:"fan",user:"粉丝",text:c,like:""});
+    }else if(/^系统[:：]/.test(line)){
+      chat.push({type:"sys",text:line.replace(/^系统[:：]\s*/,"")});
+    }else{
+      const m=line.match(/^([^:：]+)[:：](.+)$/);
+      if(m)chat.push({type:"artist",user:m[1].trim(),text:m[2].trim()});
+      else chat.push({type:"sys",text:line});
+    }
+  });
+  const cHtml=chat.map(c=>{
+    if(c.type==="sys")return `<div class="wlive-sys">${escapeHtml(c.text)}</div>`;
+    if(c.type==="artist")return `<div class="wlive-artist"><span class="wlive-artist-name">${escapeHtml(c.user)}</span>${escapeHtml(c.text)}</div>`;
+    return `<div class="wlive-c"><span class="wlive-c-user">${escapeHtml(c.user)}</span>${escapeHtml(c.text)}${c.like?`<span class="wlive-c-like">♥ ${escapeHtml(c.like)}</span>`:""}</div>`;
+  }).join("");
+  return `<div class="wlive-window"><div class="wlive-top"><span class="wlive-live">● LIVE</span><span>${escapeHtml(viewers||"实时直播")}</span></div><div class="wlive-title">${escapeHtml(title)}</div><div class="wlive-sub">${escapeHtml(sub)}</div><div class="wlive-screen"><div>📺 Weverse Live 画面</div><div style="font-size:11px;opacity:.75">直播进行中</div></div><div class="wlive-chat">${cHtml}</div></div>`;
+}
+
 function parseContent(raw){
   const blocks=[];
-  const re=/\[(SYSTEM|LYRIC|CHAT|NEWS|FORUM|YOUTUBE|BUBBLE|SNS)\]([\s\S]*?)\[\/\1\]/g;
+  const re=/\[(SYSTEM|LYRIC|CHAT|NEWS|FORUM|YOUTUBE|BUBBLE|SNS|WEVERSE|X|WLIVE)\]([\s\S]*?)\[\/\1\]/g;
   let text=raw.replace(re,(_,type,content)=>{const id=blocks.length;blocks.push({type,content});return `\n\n[[BLOCK_${id}]]\n\n`});
   text=text.replace(/【([^】]{3,300})】/g,(m,inner)=>{
     if(/砰|嚼|芒|Give me|Come to me|Second Chance|Ooh|I will|You can|Yeah|Oh|Baby|Love/i.test(inner)){
@@ -453,6 +555,9 @@ function parseContent(raw){
       if(b.type==="YOUTUBE")return renderYoutube(ls);
       if(b.type==="BUBBLE")return renderBubble(ls);
       if(b.type==="SNS")return renderSns(ls);
+      if(b.type==="WEVERSE")return renderWeverse(ls);
+      if(b.type==="X")return renderX(ls);
+      if(b.type==="WLIVE")return renderWlive(ls);
       if(b.type==="COMMENTS")return renderCommentList(ls);
     }
     return `<p>${t.replace(/\n/g,"<br>")}</p>`;
@@ -502,7 +607,30 @@ TheQoo | 破晓这次回归概念是不是换了？ | 浏览 2.4万 · 推荐 38
 朱宇成 | @juyuseong · Star | 86.4万 | 1.2万
 [图片]
 谢谢大家的应援，这次也一起走吧!
-[/SNS]`};
+[/SNS]
+
+[WEVERSE]
+成智源 | 破晓
+今天也练习到很晚～大家吃饭了吗？ㅠㅠ
+[图片]
+- 粉丝A | 欧巴快去吃！！ | 1.2万
+- 粉丝B | ㅋㅋㅋㅋ这是自拍吗??好可爱 | 8,900
+[/WEVERSE]
+
+[X]
+The Dawn 官方 | @TheDawn_Official | 💬 1.2万   🔁 3.4万   ♥ 8.9万
+Second Chance 2026.03.02 6PM (KST)
+#THE_DAWN #SecondChance
+[图片]
+[/X]
+
+[WLIVE]
+Second Chance 回归纪念 深夜直播 | 破晓 全员 | 观看人数 2.4万
+- 粉丝A | ㅠㅠㅠㅠ终于来了！！ | 12
+- 粉丝B | 浩允今天穿了黑色吗？ㅋㅋㅋ | 24
+成智源: 大家晚上好～吃饭了吗？
+- 粉丝C | 欧巴吃了拉面！ | 8
+[/WLIVE]`};
 
 function showCover(){coverPage.classList.remove("hidden");readerLayout.classList.add("hidden");closeDrawer();closeSettings();window.scrollTo({top:0,behavior:"instant"})}
 function showReader(){coverPage.classList.add("hidden");readerLayout.classList.remove("hidden");closeDrawer();closeSettings()}
