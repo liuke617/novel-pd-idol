@@ -513,10 +513,11 @@ function updateFooter(idx,isDemo){
     document.getElementById("demoGoFirst").onclick=()=>loadChapter(NOVEL.chapters[0].id);return;
   }
   const prev=NOVEL.chapters[idx-1],next=NOVEL.chapters[idx+1];
-  footerEl.innerHTML=`<a class="footer-btn ${prev?"":"disabled"}" href="javascript:void(0)">← ${prev?prev.title:"已是第一章"}</a><a class="footer-btn ${next?"":"disabled"}" href="javascript:void(0)">${next?next.title:"已是最后一章"} →</a>`;
+  footerEl.innerHTML=`<a class="footer-btn ${prev?"":"disabled"}" href="javascript:void(0)">← ${prev?prev.title:"已是第一章"}</a><a class="footer-btn" href="javascript:void(0)">目录</a><a class="footer-btn ${next?"":"disabled"}" href="javascript:void(0)">${next?next.title:"已是最后一章"} →</a>`;
   const btns=footerEl.querySelectorAll(".footer-btn");
   if(prev)btns[0].onclick=()=>loadChapter(prev.id);
-  if(next)btns[1].onclick=()=>loadChapter(next.id);
+  btns[1].onclick=openDrawer;
+  if(next)btns[2].onclick=()=>loadChapter(next.id);
 }
 function loadChapter(id,isDemo=false){
   showReader();
