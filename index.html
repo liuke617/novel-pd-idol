@@ -38,6 +38,7 @@
   html[data-theme="dark"] .circle-btn{background:rgba(28,34,44,.85);border-color:rgba(210,173,108,.42);color:#d8deea}
   .circle-btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
 
+  /* 封面 */
   .cover-page{min-height:100vh;max-width:500px;margin:0 auto;padding:78px 26px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .cover-badge{display:inline-block;padding:6px 18px;border:1px solid rgba(156,116,56,.5);color:var(--gold);font-family:var(--sans);font-size:12.5px;letter-spacing:1.6px;background:rgba(255,255,255,.35);margin-bottom:40px}
   html[data-theme="dark"] .cover-badge{background:rgba(255,255,255,.04)}
@@ -51,12 +52,13 @@
   html[data-theme="dark"] .cover-btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
   .cover-note{font-family:var(--sans);font-size:12px;letter-spacing:1px;color:var(--muted);opacity:.85}
 
+  /* 阅读页 */
   .reader-layout{display:flex;min-height:100vh}
   .sidebar{width:250px;height:100vh;position:sticky;top:0;background:var(--sidebar);color:#cbd5e1;overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;z-index:70;font-family:var(--sans)}
-  .sidebar-header{padding:22px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sidebar-header{padding:22px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
   .sidebar-header h1{font-size:16px;line-height:1.45;color:#fff;font-weight:600}
   .sidebar-header p{margin-top:6px;font-size:11px;letter-spacing:1px;color:#718096}
-  .sidebar-home-btn{margin:12px 16px 4px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:transparent;color:#cbd5e1;font-size:13px;cursor:pointer;text-align:center}
+  .sidebar-home-btn{margin:12px 16px 4px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:transparent;color:#cbd5e1;font-size:13px;cursor:pointer;text-align:center;flex-shrink:0}
   .chapter-nav{padding:8px 0 36px}
   .nav-item{display:block;padding:9px 18px;color:#94a3b8;font-size:13.5px;border-left:3px solid transparent;cursor:pointer}
   .nav-item.active{background:var(--sidebar-hover);color:#fff;border-left-color:#7fb3e8;font-weight:600}
@@ -255,7 +257,7 @@
   /* 抽屉设置 */
   .overlay{display:none;position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:80}
   .overlay.show{display:block}
-  .drawer{position:fixed;top:0;left:0;width:280px;max-width:82vw;height:100vh;background:var(--sidebar);color:#cbd5e1;z-index:85;transform:translateX(-100%);transition:transform .24s;display:flex;flex-direction:column;font-family:var(--sans)}
+  .drawer{position:fixed;top:0;left:0;width:280px;max-width:82vw;height:100vh;background:var(--sidebar);color:#cbd5e1;z-index:85;transform:translateX(-100%);transition:transform .24s;display:flex;flex-direction:column;font-family:var(--sans);overflow-y:auto;-webkit-overflow-scrolling:touch}
   .drawer.open{transform:translateX(0)}
   .settings-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(340px,88vw);background:var(--paper);color:var(--ink);border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:20px 18px;z-index:88;box-shadow:0 20px 60px rgba(0,0,0,.28);display:none;font-family:var(--sans)}
   .settings-modal.show{display:block}
@@ -632,6 +634,12 @@ Second Chance 回归纪念 深夜直播 | 破晓 全员 | 观看人数 2.4万
 - 粉丝C | 欧巴吃了拉面！ | 8
 [/WLIVE]`};
 
+function lockBodyScroll(){document.body.style.overflow="hidden"}
+function unlockBodyScroll(){
+  if(!drawer.classList.contains("open")&&!settingsModal.classList.contains("show")){
+    document.body.style.overflow="";
+  }
+}
 function showCover(){coverPage.classList.remove("hidden");readerLayout.classList.add("hidden");closeDrawer();closeSettings();window.scrollTo({top:0,behavior:"instant"})}
 function showReader(){coverPage.classList.add("hidden");readerLayout.classList.remove("hidden");closeDrawer();closeSettings()}
 function updateFooter(idx,isDemo){
@@ -659,10 +667,10 @@ function loadChapter(id,isDemo=false){
   try{localStorage.setItem("novel-last",id)}catch(e){}
   window.scrollTo({top:0,behavior:"instant"});
 }
-function openDrawer(){drawer.classList.add("open");overlay.classList.add("show")}
-function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("show")}
-function openSettings(){settingsModal.classList.add("show");overlay.classList.add("show")}
-function closeSettings(){settingsModal.classList.remove("show");if(!drawer.classList.contains("open"))overlay.classList.remove("show")}
+function openDrawer(){drawer.classList.add("open");overlay.classList.add("show");lockBodyScroll()}
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("show");unlockBodyScroll()}
+function openSettings(){settingsModal.classList.add("show");overlay.classList.add("show");lockBodyScroll()}
+function closeSettings(){settingsModal.classList.remove("show");if(!drawer.classList.contains("open"))overlay.classList.remove("show");unlockBodyScroll()}
 overlay.onclick=()=>{closeDrawer();closeSettings()};
 
 const themeBtn=document.getElementById("themeBtn");
