@@ -90,6 +90,23 @@
   .sys-success{color:#1e8a55}.sys-fail{color:#c9414f}
   .sys-warn{color:#b00000;font-weight:700;letter-spacing:.3px;text-shadow:0 0 6px rgba(176,0,0,.35)}
 
+  /* 任务成功：左上角 🎉（屏幕还是蓝的） */
+  .system-window.sys-win-success .sys-top>span:first-child::before{content:"🎉 "}
+
+  /* 任务失败：整个系统窗口变浅红 */
+  .system-window.sys-win-fail{background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.78),transparent 46%),linear-gradient(160deg,#fdeaea 0%,#f8d4d4 100%);border-color:rgba(210,80,80,.42);box-shadow:0 0 0 1px rgba(235,120,120,.15) inset,0 7px 22px rgba(180,70,70,.13);color:#7a1c1c}
+  .system-window.sys-win-fail::before{background:repeating-linear-gradient(to bottom,rgba(170,30,30,.03) 0,rgba(170,30,30,.03) 1px,transparent 1px,transparent 4px)}
+  .system-window.sys-win-fail .sys-top{border-bottom-color:rgba(210,80,80,.28);color:#a11a1a}
+  .system-window.sys-win-fail .sys-line{color:#7a1c1c}
+  .system-window.sys-win-fail .sys-title{color:#4d0d0d}
+  .system-window.sys-win-fail .sys-quote{color:#9a2a2a}
+  .system-window.sys-win-fail .sys-status{color:#8a1f1f}
+  .system-window.sys-win-fail .sys-status i{background:#8a1f1f;box-shadow:0 0 7px rgba(138,31,31,.6)}
+  .system-window.sys-win-fail .sys-success{color:#8a1a1a}
+  .system-window.sys-win-fail .sys-fail{color:#a30000}
+  .system-window.sys-win-fail .sys-progress{background:rgba(210,80,80,.1);border-color:rgba(210,80,80,.28)}
+  .system-window.sys-win-fail .sys-bar{background:rgba(210,80,80,.18)}
+
   /* 歌词 */
     .lyric-block{margin:28px 0;padding:12px 0;background:transparent;border:none;text-align:center;position:relative}
   .lyric-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:3px;color:#7b6db3;margin-bottom:12px}
@@ -364,7 +381,9 @@ function renderSystem(lines){
     if(/[‘“]/.test(line))return `<div class="sys-line sys-quote">${escapeHtml(line)}</div>`;
     return `<div class="sys-line">${escapeHtml(line)}</div>`;
   }).join("");
-  return `<div class="system-window"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
+  const hasOK=lines.some(l=>/成功/.test(l)),hasNG=lines.some(l=>/失败/.test(l));
+  const winClass=(hasOK&&!hasNG)?" sys-win-success":(hasNG&&!hasOK)?" sys-win-fail":"";
+  return `<div class="system-window${winClass}"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
 }
 function renderLyric(lines){
   const arr=lines.map(l=>l.trim()).filter(Boolean);
@@ -586,7 +605,7 @@ function parseContent(raw){
       if(b.type==="WLIVE")return renderWlive(ls);
       if(b.type==="COMMENTS")return renderCommentList(ls);
     }
-    if(t.includes("█"))return '<p class="blood">'+t.replace(/█+/g,'<span class="crack">$&</span>').replace(/\n/g,"<br>")+'</p>';
+    if(/[█■]/.test(t))return '<p class="blood">'+t.replace(/[█■]+/g,'<span class="crack">$&</span>').replace(/\n/g,"<br>")+'</p>';
     return `<p>${t.replace(/\n/g,"<br>")}</p>`;
   }).join("\n");
 }
