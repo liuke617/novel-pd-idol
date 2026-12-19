@@ -88,6 +88,7 @@
   .sys-bar{flex:1;min-width:110px;height:7px;border-radius:99px;background:rgba(70,160,210,.18);overflow:hidden}
   .sys-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#3aa9d8,#4fd39a)}
   .sys-success{color:#1e8a55}.sys-fail{color:#c9414f}
+  .sys-warn{color:#b00000;font-weight:700;letter-spacing:.3px;text-shadow:0 0 6px rgba(176,0,0,.35)}
 
   /* 歌词 */
     .lyric-block{margin:28px 0;padding:12px 0;background:transparent;border:none;text-align:center;position:relative}
@@ -278,6 +279,25 @@
     .floating-tools{top:14px;right:14px;gap:10px}
     .circle-btn{width:42px;height:42px;font-size:16.5px}
   }
+
+  /* 闵智宪「被删掉的话」 */
+  .blood{display:inline-block;color:#b00000;animation:sentenceCrack 1.5s infinite steps(1)}
+  .blood .crack{color:#0c0c0c}
+  @keyframes sentenceCrack{
+    0%{ transform:translateX(-2px) skewX(-4deg); text-shadow:3px 0 0 rgba(0,0,0,.75), -3px 0 0 rgba(176,0,0,.8); }
+    4%{ transform:translateX(2px) skewX(4deg); text-shadow:-3px 0 0 rgba(0,0,0,.75), 3px 0 0 rgba(176,0,0,.8); }
+    8%{ transform:translateX(-1px) skewX(-2deg); text-shadow:4px 0 0 rgba(0,0,0,.75), -4px 0 0 rgba(176,0,0,.8); }
+    12%{ transform:translateX(2px); text-shadow:none; }
+    16%{ transform:translateX(-2px) skewX(-4deg); text-shadow:3px 0 0 rgba(0,0,0,.75), -3px 0 0 rgba(176,0,0,.8); }
+    20%{ transform:none; text-shadow:none; }
+    50%{ transform:none; text-shadow:none; }
+    54%{ transform:translateX(2px) skewX(4deg); text-shadow:-3px 0 0 rgba(0,0,0,.75), 3px 0 0 rgba(176,0,0,.8); }
+    58%{ transform:translateX(-2px) skewX(-4deg); text-shadow:3px 0 0 rgba(0,0,0,.75), -3px 0 0 rgba(176,0,0,.8); }
+    62%{ transform:translateX(1px) skewX(2deg); text-shadow:4px 0 0 rgba(0,0,0,.75), -4px 0 0 rgba(176,0,0,.8); }
+    66%{ transform:translateX(-1px); text-shadow:none; }
+    70%{ transform:none; text-shadow:none; }
+    100%{ transform:none; text-shadow:none; }
+  }
 </style>
 </head>
 <body>
@@ -334,11 +354,12 @@ function splitParts(line){return line.split("|").map(s=>s.trim())}
 
 function renderSystem(lines){
   const html=lines.map(raw=>{
-    const line=raw.trim();
+    const line=raw.trim().replace(/([0-9][0-9,]*)\s*积分/g,"🪙 $1 积分");
     if(!line)return `<div style="height:6px"></div>`;
     if(/^接受现实\s*\d+\s*\/\s*\d+/.test(line))return `<div class="sys-progress"><span class="sys-title">${escapeHtml(line)}</span><div class="sys-bar"><span style="width:0%"></span></div></div>`;
     if(/^成功时/.test(line))return `<div class="sys-line sys-success">✔ ${escapeHtml(line)}</div>`;
     if(/^失败时/.test(line))return `<div class="sys-line sys-fail">✖ ${escapeHtml(line)}</div>`;
+    if(/警告|WARNING|⚠/i.test(line))return `<div class="sys-line sys-warn">${escapeHtml(line)}</div>`;
     if(/任务送达|现实认知时刻|主线剧情|选项|属性|突发任务/.test(line))return `<div class="sys-line sys-title">${escapeHtml(line)}</div>`;
     if(/[‘“]/.test(line))return `<div class="sys-line sys-quote">${escapeHtml(line)}</div>`;
     return `<div class="sys-line">${escapeHtml(line)}</div>`;
@@ -565,6 +586,7 @@ function parseContent(raw){
       if(b.type==="WLIVE")return renderWlive(ls);
       if(b.type==="COMMENTS")return renderCommentList(ls);
     }
+    if(t.includes("█"))return '<p class="blood">'+t.replace(/█+/g,'<span class="crack">$&</span>').replace(/\n/g,"<br>")+'</p>';
     return `<p>${t.replace(/\n/g,"<br>")}</p>`;
   }).join("\n");
 }
