@@ -38,7 +38,6 @@
   html[data-theme="dark"] .circle-btn{background:rgba(28,34,44,.85);border-color:rgba(210,173,108,.42);color:#d8deea}
   .circle-btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
 
-  /* 封面 */
   .cover-page{min-height:100vh;max-width:500px;margin:0 auto;padding:78px 26px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .cover-badge{display:inline-block;padding:6px 18px;border:1px solid rgba(156,116,56,.5);color:var(--gold);font-family:var(--sans);font-size:12.5px;letter-spacing:1.6px;background:rgba(255,255,255,.35);margin-bottom:40px}
   html[data-theme="dark"] .cover-badge{background:rgba(255,255,255,.04)}
@@ -52,7 +51,6 @@
   html[data-theme="dark"] .cover-btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
   .cover-note{font-family:var(--sans);font-size:12px;letter-spacing:1px;color:var(--muted);opacity:.85}
 
-  /* 阅读页 */
   .reader-layout{display:flex;min-height:100vh}
   .sidebar{width:250px;height:100vh;position:sticky;top:0;background:var(--sidebar);color:#cbd5e1;overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;z-index:70;font-family:var(--sans)}
   .sidebar-header{padding:22px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
@@ -75,7 +73,6 @@
   .footer-btn{padding:9px 15px;border-radius:9px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.62);color:var(--ink);font-size:13px;cursor:pointer;text-align:center;text-decoration:none}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
-  /* 系统浅蓝屏 */
   .system-window{position:relative;margin:26px 0;padding:16px 18px 14px;border-radius:10px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.78),transparent 46%),linear-gradient(160deg,#eaf7fd 0%,#d4ecf8 100%);border:1px solid rgba(70,160,210,.42);box-shadow:0 0 0 1px rgba(120,200,235,.15) inset,0 7px 22px rgba(70,140,180,.13);color:#12496b;font-family:var(--mono);font-size:14.5px;line-height:1.72;overflow:hidden}
   .system-window::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(30,120,170,.03) 0,rgba(30,120,170,.03) 1px,transparent 1px,transparent 4px)}
   .sys-top{display:flex;justify-content:space-between;padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid rgba(70,160,210,.28);font-size:10.5px;letter-spacing:2px;color:#1a6a96}
@@ -90,10 +87,7 @@
   .sys-success{color:#1e8a55}.sys-fail{color:#c9414f}
   .sys-warn{color:#b00000;font-weight:700;letter-spacing:.3px;text-shadow:0 0 6px rgba(176,0,0,.35)}
 
-  /* 任务成功：左上角 🎉（屏幕还是蓝的） */
   .system-window.sys-win-success .sys-top>span:first-child::before{content:"🎉 "}
-
-  /* 任务失败：整个系统窗口变浅红 */
   .system-window.sys-win-fail{background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.78),transparent 46%),linear-gradient(160deg,#fdeaea 0%,#f8d4d4 100%);border-color:rgba(210,80,80,.42);box-shadow:0 0 0 1px rgba(235,120,120,.15) inset,0 7px 22px rgba(180,70,70,.13);color:#7a1c1c}
   .system-window.sys-win-fail::before{background:repeating-linear-gradient(to bottom,rgba(170,30,30,.03) 0,rgba(170,30,30,.03) 1px,transparent 1px,transparent 4px)}
   .system-window.sys-win-fail .sys-top{border-bottom-color:rgba(210,80,80,.28);color:#a11a1a}
@@ -107,15 +101,13 @@
   .system-window.sys-win-fail .sys-progress{background:rgba(210,80,80,.1);border-color:rgba(210,80,80,.28)}
   .system-window.sys-win-fail .sys-bar{background:rgba(210,80,80,.18)}
 
-  /* 歌词 */
-    .lyric-block{margin:28px 0;padding:12px 0;background:transparent;border:none;text-align:center;position:relative}
+  .lyric-block{margin:28px 0;padding:12px 0;background:transparent;border:none;text-align:center;position:relative}
   .lyric-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:3px;color:#7b6db3;margin-bottom:12px}
   .lyric-line{font-family:"Noto Serif SC","Songti SC","STSong",cursive;font-weight:600;font-style:italic;font-size:17px;line-height:1.95;color:#4a3d78;letter-spacing:1px;text-shadow:0 1px 2px rgba(74,61,120,.12)}
   .lyric-line::before{content:"🎶 ";font-style:normal;font-size:15px;opacity:.85}
   .lyric-line::after{content:" 🎶";font-style:normal;font-size:15px;opacity:.85}
   html[data-theme="dark"] .lyric-line{color:#c5b9f2;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 
-  /* KakaoTalk */
   .kakao-window{margin:28px 0;border-radius:16px;overflow:hidden;background:#b2c7d9;border:1px solid rgba(0,0,0,.08);font-family:var(--sans)}
   .kakao-topbar{height:48px;background:#a5b8c8;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#1f2b36;font-weight:600;font-size:14px}
   .kakao-body{padding:15px 13px 18px;display:flex;flex-direction:column;gap:10px;background:#b2c7d9}
@@ -138,7 +130,6 @@
   .kakao-input{flex:1;height:30px;border-radius:16px;background:#f1f3f5;border:1px solid #e3e8ed;display:flex;align-items:center;padding:0 11px;font-size:12px;color:#9aa7b4}
   .kakao-send{font-size:12px;font-weight:700;color:#8a7a00;background:#fee500;border-radius:7px;padding:5px 9px}
 
-  /* 新闻 */
   .news-window{margin:26px 0;border-radius:12px;background:#fff;border:1px solid rgba(20,30,50,.12);box-shadow:0 6px 20px rgba(20,30,50,.06);overflow:hidden;font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .news-window{background:#1e232d;color:#e2e6ef;border-color:rgba(255,255,255,.12)}
   .news-header{display:flex;justify-content:space-between;padding:10px 14px;background:#f3f5f8;border-bottom:1px solid rgba(0,0,0,.07);font-size:11.5px;letter-spacing:1px;color:#556070;font-weight:600}
@@ -153,7 +144,6 @@
   .news-meta{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
   .news-comments{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f6f7f9;font-size:12.5px;line-height:1.6;color:#4a5260}
 
-  /* 论坛 */
   .forum-window{margin:26px 0;border-radius:12px;background:#fff;border:1px solid rgba(20,30,50,.12);overflow:hidden;font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .forum-window{background:#1e232d;color:#e2e6ef;border-color:rgba(255,255,255,.12)}
   .forum-top{padding:12px 14px 10px;border-bottom:1px solid rgba(0,0,0,.07);background:#fafbfc}
@@ -169,7 +159,6 @@
   .f-c-text{color:var(--ink)}
   .f-c-like{font-size:11px;color:#c44;margin-left:4px}
 
-  /* YouTube / Nertube */
   .yt-window{margin:28px 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(20,30,50,.12);font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .yt-window{background:#1c212a;color:#e4e8f0;border-color:rgba(255,255,255,.12)}
   .yt-player{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#141a24,#273246);display:flex;align-items:center;justify-content:center;color:#fff}
@@ -191,7 +180,6 @@
   .yt-c-text{color:var(--ink)}
   .yt-c-foot{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:10px}
 
-  /* 泡泡 */
   .bubble-window{margin:28px 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#f7f4fb,#eef3fb);border:1px solid rgba(110,95,160,.22);font-family:var(--sans);color:#2a2a33}
   .bubble-top{display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.75);border-bottom:1px solid rgba(110,95,160,.16)}
   .bubble-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7f6fd6,#4fa3dc);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -215,7 +203,6 @@
   .bubble-time{font-size:10px;color:#8b889e;margin-bottom:2px}
   .bubble-sys{align-self:center;font-size:11px;color:#8b889e;background:rgba(255,255,255,.55);padding:4px 10px;border-radius:99px}
 
-  /* SNS */
   .sns-window{margin:28px 0;border-radius:14px;background:#fff;border:1px solid rgba(20,30,50,.12);overflow:hidden;font-family:var(--sans)}
   html[data-theme="dark"] .sns-window{background:#1e232d;border-color:rgba(255,255,255,.12)}
   .sns-head{display:flex;align-items:center;gap:9px;padding:11px 13px}
@@ -226,7 +213,6 @@
   .sns-media{margin:0 13px 11px;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#1f2d42,#3c5a7a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px}
   .sns-foot{padding:9px 13px 12px;border-top:1px solid rgba(0,0,0,.07);display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
 
-  /* Weverse */
   .weverse-window{margin:26px 0;border-radius:14px;background:#fff;border:1px solid rgba(110,95,160,.2);overflow:hidden;font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .weverse-window{background:#1d222c;color:#e4e8f0;border-color:rgba(255,255,255,.12)}
   .wv-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.06)}
@@ -246,7 +232,6 @@
   .wv-c-text{color:var(--ink)}
   .wv-c-like{font-size:11px;color:#8a6b9c;margin-left:5px}
 
-  /* X (Twitter) */
   .x-window{margin:26px 0;border-radius:14px;background:#fff;border:1px solid rgba(20,30,50,.14);overflow:hidden;font-family:var(--sans);color:#0f1419}
   html[data-theme="dark"] .x-window{background:#15181e;color:#e7e9ea;border-color:rgba(255,255,255,.14)}
   .x-head{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
@@ -260,7 +245,6 @@
   .x-foot{display:flex;gap:18px;padding:10px 14px 12px;border-top:1px solid rgba(0,0,0,.07);font-size:12.5px;color:#536471;font-family:var(--sans)}
   html[data-theme="dark"] .x-foot{border-color:rgba(255,255,255,.1);color:#8b98a5}
 
-  /* Wlive */
   .wlive-window{margin:28px 0;border-radius:16px;overflow:hidden;background:#12151c;color:#e9edf5;border:1px solid rgba(255,255,255,.12);font-family:var(--sans);box-shadow:0 8px 26px rgba(0,0,0,.28)}
   .wlive-top{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#1a1f2b;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px}
   .wlive-live{display:inline-flex;align-items:center;gap:5px;background:#e52b2b;color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:4px}
@@ -275,7 +259,6 @@
   .wlive-artist-name{color:#9ac6f2;font-weight:700;margin-right:6px}
   .wlive-sys{font-size:11.5px;color:#8d95a5;text-align:center}
 
-  /* 抽屉设置 */
   .overlay{display:none;position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:80}
   .overlay.show{display:block}
   .drawer{position:fixed;top:0;left:0;width:280px;max-width:82vw;height:100vh;background:var(--sidebar);color:#cbd5e1;z-index:85;transform:translateX(-100%);transition:transform .24s;display:flex;flex-direction:column;font-family:var(--sans);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -297,7 +280,6 @@
     .circle-btn{width:42px;height:42px;font-size:16.5px}
   }
 
-  /* 闵智宪「被删掉的话」 */
   .blood{display:inline-block;color:#b00000;animation:sentenceCrack 1.5s infinite steps(1)}
   .blood .crack{color:#0c0c0c}
   @keyframes sentenceCrack{
@@ -365,6 +347,10 @@
 </div>
 
 <script src="book.js"></script>
+<script src="book2.js"></script>
+<script src="book3.js"></script>
+<script src="book4.js"></script>
+<script src="book5.js"></script>
 <script>
 function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function splitParts(line){return line.split("|").map(s=>s.trim())}
@@ -615,6 +601,20 @@ const chapterNav=document.getElementById("chapterNav"),drawerNav=document.getEle
 const contentEl=document.getElementById("chapterContent"),labelEl=document.getElementById("chapterLabel"),footerEl=document.getElementById("chapterFooter");
 const drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay"),settingsModal=document.getElementById("settingsModal");
 
+function mergeAllBooks(){
+  ["NOVEL2","NOVEL3","NOVEL4","NOVEL5"].forEach(k=>{
+    const v=window[k];
+    if(v && Array.isArray(v.chapters)){
+      NOVEL.chapters = NOVEL.chapters.concat(v.chapters);
+    }
+  });
+  NOVEL.chapters.sort((a,b)=>{
+    const na=parseInt(String(a.id||"").replace(/\D/g,""),10)||0;
+    const nb=parseInt(String(b.id||"").replace(/\D/g,""),10)||0;
+    return na-nb;
+  });
+}
+
 function renderNav(){
   const html=NOVEL.chapters.map(c=>`<a class="nav-item" data-id="${c.id}">${c.title}</a>`).join("");
   chapterNav.innerHTML=html;drawerNav.innerHTML=html;
@@ -753,6 +753,7 @@ document.getElementById("backCoverBtn1").onclick=showCover;
 document.getElementById("backCoverBtn2").onclick=showCover;
 document.getElementById("backCoverBtn3").onclick=showCover;
 
+mergeAllBooks();
 renderNav();
 showCover();
 </script>
