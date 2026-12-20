@@ -614,7 +614,17 @@ function mergeAllBooks(){
     return na-nb;
   });
 }
-
+["NOVEL2","NOVEL3","NOVEL4","NOVEL5"].forEach(function(k){
+  var v = window[k];
+  if(v && Array.isArray(v.chapters)){
+    NOVEL.chapters = NOVEL.chapters.concat(v.chapters);
+  }
+});
+NOVEL.chapters.sort(function(a,b){
+  var na = parseInt(String(a.id||"").replace(/\D/g,""),10) || 0;
+  var nb = parseInt(String(b.id||"").replace(/\D/g,""),10) || 0;
+  return na - nb;
+});
 function renderNav(){
   const html=NOVEL.chapters.map(c=>`<a class="nav-item" data-id="${c.id}">${c.title}</a>`).join("");
   chapterNav.innerHTML=html;drawerNav.innerHTML=html;
