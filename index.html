@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex, nofollow">
 <title>混账PD作为偶像生存</title>
 <link rel="preconnect" href="https://fonts.loli.net">
-<!-- 拆开加载，防止手机端某一字库超时导致封面字体回退变丑 -->
 <link href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.loli.net/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,82 +13,49 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --paper:#f4f4f2;
-    --ink:#151618;
-    --ink-soft:#3d4048;
-    --muted:#7b808c;
-    --accent:#1f3a5f;
-    --accent-2:#2e588a;
-    --gold:#9c7438;
-    --sidebar:#141a24;
-    --sidebar-hover:#1f2a3a;
-    --reader-size:16.5px;
-    --reader-lh:1.9;
+    --paper:#f4f4f2;--ink:#151618;--ink-soft:#3d4048;--muted:#7b808c;
+    --accent:#1f3a5f;--accent-2:#2e588a;--gold:#9c7438;
+    --sidebar:#141a24;--sidebar-hover:#1f2a3a;
+    --reader-size:16.5px;--reader-lh:1.9;
     --serif:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
     --cn-serif:"Noto Serif SC","Songti SC","STSong",serif;
     --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --mono:"JetBrains Mono",Consolas,monospace;
-    --amber:#e5c48d;
-    --cyan:#8fd7e3;
-    --sky-blue:#96d7e6;
+    --amber:#e5c48d;--cyan:#8fd7e3;--sky-blue:#96d7e6;
   }
   html[data-theme="dark"]{
-    --paper:#171a20;
-    --ink:#e6e8ee;
-    --ink-soft:#c2c7d2;
-    --muted:#8d95a5;
-    --accent:#7fb3e8;
-    --accent-2:#9ac6f2;
-    --gold:#d2ad6c;
-    --sidebar:#10141b;
-    --sidebar-hover:#1c2432;
+    --paper:#171a20;--ink:#e6e8ee;--ink-soft:#c2c7d2;--muted:#8d95a5;
+    --accent:#7fb3e8;--accent-2:#9ac6f2;--gold:#d2ad6c;
+    --sidebar:#10141b;--sidebar-hover:#1c2432;
   }
   html,body{min-height:100%}
   body{
     background-color:var(--paper);
     background-image:radial-gradient(rgba(20,28,45,.045) .7px,transparent .7px);
-    background-size:5px 5px;
-    color:var(--ink);
-    font-family:var(--cn-serif);
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
+    background-size:5px 5px;color:var(--ink);font-family:var(--cn-serif);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  html[data-theme="dark"] body{
-    background-image:radial-gradient(rgba(255,255,255,.035) .7px,transparent .7px);
-  }
-  /* 弹窗打开时锁死背景滚动 */
-  html.scroll-locked, body.scroll-locked{
-    overflow:hidden !important;
-  }
+  html[data-theme="dark"] body{background-image:radial-gradient(rgba(255,255,255,.035) .7px,transparent .7px)}
+  html.scroll-locked,body.scroll-locked{overflow:hidden!important}
   .hidden{display:none!important}
 
-  /* =====================================================
-     封面（恢复之前满意的混合版）
-     ===================================================== */
-  .cover-page{
-    position:fixed;inset:0;z-index:100;
-    overflow:hidden;color:#f2f5f8;
-    background:#04070e;
-  }
+  /* ===== 封面 ===== */
+  .cover-page{position:fixed;inset:0;z-index:100;overflow:hidden;color:#f2f5f8;background:#04070e}
   .cover-ambient{
     position:absolute;inset:0;z-index:1;pointer-events:none;
     background:
-      radial-gradient(50% 42% at 62% 46%, rgba(229,196,141,.2), transparent 68%),
-      radial-gradient(55% 40% at 24% 86%, rgba(56,118,134,.32), transparent 72%),
+      radial-gradient(50% 42% at 62% 46%,rgba(229,196,141,.2),transparent 68%),
+      radial-gradient(55% 40% at 24% 86%,rgba(56,118,134,.32),transparent 72%),
       linear-gradient(180deg,#04070e 0%,#09131d 55%,#10222a 100%);
     animation:coverBreathe 11s ease-in-out infinite alternate;
   }
   @keyframes coverBreathe{0%{opacity:.86;transform:scale(1)}100%{opacity:1;transform:scale(1.025)}}
-
-  .cover-bleed{
-    position:absolute;right:-8%;top:2%;width:66%;bottom:0;
-    z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;
-  }
+  .cover-bleed{position:absolute;right:-8%;top:2%;width:66%;bottom:0;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center}
   .cover-bleed-wrap{
     width:min(58vw,330px);aspect-ratio:3/4;overflow:hidden;border-radius:4px;opacity:.92;
     box-shadow:0 30px 80px rgba(0,0,0,.72);
-    -webkit-mask-image:radial-gradient(65% 75% at 58% 50%, #000 38%, rgba(0,0,0,.7) 66%, transparent 100%);
-    mask-image:radial-gradient(65% 75% at 58% 50%, #000 38%, rgba(0,0,0,.7) 66%, transparent 100%);
+    -webkit-mask-image:radial-gradient(65% 75% at 58% 50%,#000 38%,rgba(0,0,0,.7) 66%,transparent 100%);
+    mask-image:radial-gradient(65% 75% at 58% 50%,#000 38%,rgba(0,0,0,.7) 66%,transparent 100%);
     animation:coverFloat 7.5s ease-in-out infinite alternate;
   }
   @keyframes coverFloat{
@@ -97,87 +63,41 @@
     50%{transform:translateY(10px) rotate(5.2deg) translateX(10%)}
     100%{transform:translateY(-10px) rotate(4.8deg) translateX(10%)}
   }
-  .cover-art-img{
-    display:block;width:100%;height:100%;object-fit:cover;
-    user-select:none;-webkit-user-drag:none;
-  }
+  .cover-art-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
   .cover-bond{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.6}
   .cover-bond svg{width:100%;height:100%}
   .cover-bond path{stroke:rgba(229,196,141,.26)}
   .cover-bond path:nth-child(2){stroke:rgba(143,215,227,.2)}
-
-  .cover-grain{
-    position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.2;
-    background-image:radial-gradient(rgba(255,255,255,.18) .5px,transparent .6px);
-    background-size:3px 3px;
-  }
+  .cover-grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.2;background-image:radial-gradient(rgba(255,255,255,.18) .5px,transparent .6px);background-size:3px 3px}
   .cover-vignette{
     position:absolute;inset:0;z-index:6;pointer-events:none;
     background:
       linear-gradient(90deg,rgba(3,6,12,.92) 0%,rgba(3,6,12,.62) 38%,rgba(3,6,12,.18) 68%,rgba(3,6,12,.45) 100%),
       linear-gradient(180deg,rgba(3,6,12,.45) 0%,transparent 28%,rgba(3,6,12,.78) 100%);
   }
-
-  .cover-top-mini{
-    position:absolute;left:28px;top:28px;z-index:14;
-    font-family:var(--mono);font-size:9.5px;letter-spacing:2px;
-    color:rgba(143,215,227,.68);
-  }
-
+  .cover-top-mini{position:absolute;left:28px;top:28px;z-index:14;font-family:var(--mono);font-size:9.5px;letter-spacing:2px;color:rgba(143,215,227,.68)}
   .cover-tools{position:absolute;top:24px;right:18px;z-index:30;display:flex;gap:9px}
-  .tool-btn{
-    width:40px;height:40px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;backdrop-filter:blur(8px);transition:.25s;padding:0;
-  }
-  .tool-btn.dawn{
-    border:1px solid rgba(229,196,141,.5);
-    background:rgba(6,12,20,.48);color:var(--amber);
-  }
+  .tool-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;padding:0}
+  .tool-btn.dawn{border:1px solid rgba(229,196,141,.5);background:rgba(6,12,20,.48);color:var(--amber)}
   .tool-btn.dawn:hover{border-color:var(--amber);box-shadow:0 0 14px rgba(229,196,141,.32)}
   .tool-btn.dawn svg{width:22px;height:22px;display:block}
-  .tool-btn.sky{
-    border:1px solid rgba(255,255,255,.28);background:var(--sky-blue);
-    box-shadow:0 0 16px rgba(150,215,230,.28), inset 0 1px 1px rgba(255,255,255,.55);
-  }
-  .tool-btn.sky .dot{
-    width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);
-    box-shadow:0 0 8px rgba(255,255,255,.7);
-  }
-
-  .cover-content{
-    position:relative;z-index:12;width:100%;height:100%;
-    padding:36px 28px 30px;
-    display:flex;flex-direction:column;justify-content:center;
-  }
-  .cover-kicker{
-    font-family:var(--mono);font-size:10px;letter-spacing:3px;
-    color:rgba(143,215,227,.82);margin-bottom:16px;
-  }
-  /* 恢复之前好看的 Cormorant Garamond 英文衬线 */
+  .tool-btn.sky{border:1px solid rgba(255,255,255,.28);background:var(--sky-blue);box-shadow:0 0 16px rgba(150,215,230,.28),inset 0 1px 1px rgba(255,255,255,.55)}
+  .tool-btn.sky .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 8px rgba(255,255,255,.7)}
+  .cover-content{position:relative;z-index:12;width:100%;height:100%;padding:36px 28px 30px;display:flex;flex-direction:column;justify-content:center}
+  .cover-kicker{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:rgba(143,215,227,.82);margin-bottom:16px}
   .cover-title-en{
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:600;
-    font-size:clamp(36px,6.8vw,62px);
-    line-height:.94;
-    letter-spacing:.8px;
-    color:#f7f9fb;
-    text-shadow:0 8px 28px rgba(0,0,0,.55);
-    margin-bottom:12px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(36px,6.8vw,62px);line-height:.94;letter-spacing:.8px;
+    color:#f7f9fb;text-shadow:0 8px 28px rgba(0,0,0,.55);margin-bottom:12px;
     font-feature-settings:"liga" 1,"kern" 1;
   }
   .cover-title-en span{display:block}
-  .cover-sub{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;
-    color:var(--amber);margin-bottom:42px;
-  }
+  .cover-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--amber);margin-bottom:42px}
   .cover-menu{display:flex;flex-direction:column;gap:8px;max-width:270px}
   .menu-item{
-    display:flex;align-items:center;gap:12px;
-    background:none;border:none;cursor:pointer;
-    color:#d9e3ed;font-family:var(--mono);
-    font-size:13px;letter-spacing:2.4px;text-align:left;
-    padding:7px 0;transition:.26s;
+    display:flex;align-items:center;gap:12px;background:none;border:none;cursor:pointer;
+    color:#d9e3ed;font-family:var(--mono);font-size:13px;letter-spacing:2.4px;
+    text-align:left;padding:7px 0;transition:.26s;
   }
   .menu-item .line{width:14px;height:1px;background:rgba(229,196,141,.55);transition:.3s}
   .menu-item small{margin-left:auto;padding-left:14px;font-size:9.5px;letter-spacing:1.3px;color:#6e8294}
@@ -185,173 +105,94 @@
   .menu-item:hover .line{width:28px;background:var(--amber);box-shadow:0 0 10px rgba(229,196,141,.5)}
   .menu-item.primary{color:#f6efe0}
   .menu-item.primary .line{width:22px;background:var(--amber)}
-
   .cover-ver{position:absolute;left:28px;bottom:24px;z-index:14;font-family:var(--mono);line-height:1.5}
-  .ver-fin{
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-style:italic;font-weight:500;
-    font-size:21px;letter-spacing:1.2px;color:rgba(242,245,248,.94);
-  }
+  .ver-fin{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:21px;letter-spacing:1.2px;color:rgba(242,245,248,.94)}
   .ver-sub{font-size:9px;letter-spacing:1.9px;color:rgba(229,196,141,.72);margin-top:2px}
 
-  /* =====================================================
-     阅读页
-     ===================================================== */
+  /* ===== 阅读页 ===== */
   .reader-layout{display:flex;min-height:100vh}
-
-  .sidebar{
-    width:250px;height:100vh;position:sticky;top:0;
-    background:var(--sidebar);color:#cbd5e1;overflow-y:auto;
-    flex-shrink:0;display:flex;flex-direction:column;z-index:70;
-    font-family:var(--sans);
-  }
+  .sidebar{width:250px;height:100vh;position:sticky;top:0;background:var(--sidebar);color:#cbd5e1;overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;z-index:70;font-family:var(--sans)}
   .sidebar-header{padding:22px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
   .sidebar-header h1{font-size:16px;line-height:1.45;color:#fff;font-weight:600}
   .sidebar-header p{margin-top:6px;font-size:11px;letter-spacing:1px;color:#718096}
-  .sidebar-home-btn{
-    margin:12px 16px 4px;padding:8px 12px;
-    border:1px solid rgba(255,255,255,.16);border-radius:8px;
-    background:transparent;color:#cbd5e1;font-size:13px;cursor:pointer;text-align:center;
-  }
+  .sidebar-home-btn{margin:12px 16px 4px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:transparent;color:#cbd5e1;font-size:13px;cursor:pointer;text-align:center}
   .sidebar-home-btn:hover{border-color:#7fb3e8;color:#fff}
   .chapter-nav{padding:8px 0 36px}
-  .nav-item{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:9px 18px;color:#94a3b8;cursor:pointer;
-    font-size:13.5px;border-left:3px solid transparent;transition:.16s;
-  }
+  .nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 18px;color:#94a3b8;cursor:pointer;font-size:13.5px;border-left:3px solid transparent;transition:.16s}
   .nav-item:hover{background:var(--sidebar-hover);color:#fff}
   .nav-item.active{background:var(--sidebar-hover);color:#fff;border-left-color:#7fb3e8;font-weight:600}
   .animal-icon{width:32px;height:23px;flex-shrink:0;color:#e9cfa2}
 
   .main-area{flex:1;min-width:0;display:flex;flex-direction:column}
-
   .reader-top-tools{position:fixed;top:14px;right:16px;z-index:85;display:flex;gap:8px}
-  .reader-top-tools .tool-btn{
-    width:36px;height:36px;background:rgba(255,255,255,.86);
-    border:1px solid rgba(0,0,0,.12);color:var(--ink);
-  }
-  html[data-theme="dark"] .reader-top-tools .tool-btn{
-    background:rgba(24,29,38,.85);border-color:rgba(255,255,255,.16);color:#e5e7ef;
-  }
+  .reader-top-tools .tool-btn{width:36px;height:36px;background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.12);color:var(--ink)}
+  html[data-theme="dark"] .reader-top-tools .tool-btn{background:rgba(24,29,38,.85);border-color:rgba(255,255,255,.16);color:#e5e7ef}
   .reader-top-tools .tool-btn.dawn svg{width:19px;height:19px}
   .reader-top-tools .tool-btn.sky{background:var(--sky-blue);border-color:rgba(255,255,255,.4)}
   .reader-top-tools .tool-btn.sky .dot{width:8px;height:8px}
 
   .reader{width:100%;max-width:680px;margin:0 auto;padding:54px 26px 96px}
-  .chapter-label{
-    font-family:var(--sans);font-size:13px;color:var(--muted);
-    letter-spacing:1px;margin-bottom:26px;
-  }
-  .chapter-content{
-    font-family:var(--cn-serif);font-weight:500;
-    font-size:var(--reader-size);line-height:var(--reader-lh);
-    color:var(--ink);letter-spacing:.25px;
-  }
-  .chapter-content>p{
-    margin:0 0 1.22em 0;word-break:break-word;
-    text-shadow:0 0 .25px currentColor;
-  }
+  .chapter-label{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:1px;margin-bottom:26px}
+  .chapter-content{font-family:var(--cn-serif);font-weight:500;font-size:var(--reader-size);line-height:var(--reader-lh);color:var(--ink);letter-spacing:.25px}
+  .chapter-content>p{margin:0 0 1.22em 0;word-break:break-word;text-shadow:0 0 .25px currentColor}
   html[data-theme="dark"] .chapter-content>p{text-shadow:0 0 .3px currentColor}
 
-  .chapter-footer{
-    max-width:680px;width:100%;margin:0 auto 72px;padding:0 26px;
-    display:flex;justify-content:space-between;gap:12px;font-family:var(--sans);
-  }
-  .footer-btn{
-    padding:9px 15px;border-radius:9px;border:1px solid rgba(0,0,0,.12);
-    background:rgba(255,255,255,.62);color:var(--ink);
-    font-size:13px;cursor:pointer;font-family:var(--sans);
-  }
+  .chapter-footer{max-width:680px;width:100%;margin:0 auto 72px;padding:0 26px;display:flex;justify-content:space-between;gap:12px;font-family:var(--sans)}
+  .footer-btn{padding:9px 15px;border-radius:9px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.62);color:var(--ink);font-size:13px;cursor:pointer;font-family:var(--sans)}
   html[data-theme="dark"] .footer-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
-  /* =====================================================
-     [SYSTEM] 浅蓝系统屏
-     ===================================================== */
+  /* ===== 闵智宪被删话语特效 ===== */
+  .blood{display:inline-block;max-width:100%;color:#b00000;animation:sentenceCrack 1.5s infinite steps(1)}
+  .blood .crack{color:#0c0c0c}
+  @keyframes sentenceCrack{
+    0%{transform:translateX(-2px) skewX(-4deg);text-shadow:3px 0 0 rgba(0,0,0,.75),-3px 0 0 rgba(176,0,0,.8)}
+    4%{transform:translateX(2px) skewX(4deg);text-shadow:-3px 0 0 rgba(0,0,0,.75),3px 0 0 rgba(176,0,0,.8)}
+    8%{transform:translateX(-1px) skewX(-2deg);text-shadow:4px 0 0 rgba(0,0,0,.75),-4px 0 0 rgba(176,0,0,.8)}
+    12%{transform:translateX(2px);text-shadow:none}
+    16%{transform:translateX(-2px) skewX(-4deg);text-shadow:3px 0 0 rgba(0,0,0,.75),-3px 0 0 rgba(176,0,0,.8)}
+    20%{transform:none;text-shadow:none}
+    50%{transform:none;text-shadow:none}
+    54%{transform:translateX(2px) skewX(4deg);text-shadow:-3px 0 0 rgba(0,0,0,.75),3px 0 0 rgba(176,0,0,.8)}
+    58%{transform:translateX(-2px) skewX(-4deg);text-shadow:3px 0 0 rgba(0,0,0,.75),-3px 0 0 rgba(176,0,0,.8)}
+    62%{transform:translateX(1px) skewX(2deg);text-shadow:4px 0 0 rgba(0,0,0,.75),-4px 0 0 rgba(176,0,0,.8)}
+    66%{transform:translateX(-1px);text-shadow:none}
+    70%{transform:none;text-shadow:none}
+    100%{transform:none;text-shadow:none}
+  }
+
+  /* ===== [SYSTEM] ===== */
   .system-window{
     position:relative;margin:26px 0;padding:16px 18px 14px;border-radius:10px;
-    background:
-      radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.78), transparent 46%),
-      linear-gradient(160deg,#eaf7fd 0%,#d4ecf8 100%);
+    background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.78),transparent 46%),linear-gradient(160deg,#eaf7fd 0%,#d4ecf8 100%);
     border:1px solid rgba(70,160,210,.42);
     box-shadow:0 0 0 1px rgba(120,200,235,.15) inset,0 7px 22px rgba(70,140,180,.13);
     color:#12496b;font-family:var(--mono);font-size:14.5px;line-height:1.72;overflow:hidden;
   }
-  .system-window::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(to bottom,rgba(30,120,170,.03) 0 1px,transparent 1px 4px);
-  }
-  .sys-top{
-    display:flex;justify-content:space-between;align-items:center;
-    padding-bottom:7px;margin-bottom:9px;
-    border-bottom:1px solid rgba(70,160,210,.28);
-    font-size:10.5px;letter-spacing:2px;color:#1a6a96;
-  }
+  .system-window::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(30,120,170,.03) 0 1px,transparent 1px 4px)}
+  .sys-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid rgba(70,160,210,.28);font-size:10.5px;letter-spacing:2px;color:#1a6a96}
   .sys-status{display:inline-flex;align-items:center;gap:6px;color:#1e8a55}
-  .sys-status i{
-    width:6px;height:6px;border-radius:50%;background:#1e8a55;
-    box-shadow:0 0 7px rgba(30,138,85,.6);display:inline-block;
-  }
+  .sys-status i{width:6px;height:6px;border-radius:50%;background:#1e8a55;box-shadow:0 0 7px rgba(30,138,85,.6);display:inline-block}
   .sys-line{margin:3px 0;white-space:pre-wrap;color:#12496b}
   .sys-title{color:#08344f;font-weight:700}
   .sys-quote{color:#1f6a94}
-  .sys-progress{
-    margin:10px 0 7px;padding:7px 10px;border-radius:7px;
-    background:rgba(70,160,210,.10);border:1px solid rgba(70,160,210,.28);
-    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  }
+  .sys-progress{margin:10px 0 7px;padding:7px 10px;border-radius:7px;background:rgba(70,160,210,.1);border:1px solid rgba(70,160,210,.28);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .sys-bar{flex:1;min-width:110px;height:7px;border-radius:99px;background:rgba(70,160,210,.18);overflow:hidden}
   .sys-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#3aa9d8,#4fd39a)}
-  .sys-success{color:#1e8a55}
-  .sys-fail{color:#c9414f}
+  .sys-success{color:#1e8a55}.sys-fail{color:#c9414f}
 
-  /* =====================================================
-     [LYRIC] 纯歌词：无底图、无边框、无标签、微斜体
-     ===================================================== */
-  .lyric-block{
-    margin: 28px 0;
-    padding: 0;
-    background: transparent;
-    border: none;
-    text-align: center;
-  }
-  .lyric-line{
-    font-family: var(--cn-serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 17px;
-    line-height: 2.1;
-    color: #4a3d78;
-    letter-spacing: 1px;
-    text-shadow: 0 1px 2px rgba(74,61,120,.08);
-  }
-  html[data-theme="dark"] .lyric-line{
-    color: #cdc1f5;
-    text-shadow: 0 1px 3px rgba(0,0,0,.35);
-  }
+  /* ===== [LYRIC] 无底无框无标签微斜体 ===== */
+  .lyric-block{margin:28px 0;padding:0;background:transparent;border:none;text-align:center}
+  .lyric-line{font-family:var(--cn-serif);font-style:italic;font-weight:500;font-size:17px;line-height:2.1;color:#4a3d78;letter-spacing:1px;text-shadow:0 1px 2px rgba(74,61,120,.08)}
+  html[data-theme="dark"] .lyric-line{color:#cdc1f5;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 
-  /* =====================================================
-     [CHAT] KakaoTalk
-     ===================================================== */
-  .kakao-window{
-    margin:28px 0;border-radius:16px;overflow:hidden;
-    background:#b2c7d9;border:1px solid rgba(0,0,0,.08);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
-  }
-  .kakao-topbar{
-    height:48px;background:#a5b8c8;display:flex;align-items:center;
-    justify-content:space-between;padding:0 14px;color:#1f2b36;
-    font-weight:600;font-size:14px;
-  }
+  /* ===== [CHAT] KakaoTalk ===== */
+  .kakao-window{margin:28px 0;border-radius:16px;overflow:hidden;background:#b2c7d9;border:1px solid rgba(0,0,0,.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
+  .kakao-topbar{height:48px;background:#a5b8c8;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#1f2b36;font-weight:600;font-size:14px}
   .kakao-body{padding:15px 13px 18px;display:flex;flex-direction:column;gap:10px;background:#b2c7d9}
   .kakao-row{display:flex;align-items:flex-start;gap:7px;max-width:88%}
   .kakao-row.me{align-self:flex-end;flex-direction:row-reverse}
-  .kakao-avatar{
-    width:30px;height:30px;border-radius:10px;background:#2f3e4e;color:#fff;
-    font-size:12.5px;font-weight:700;display:flex;align-items:center;
-    justify-content:center;flex-shrink:0;
-  }
+  .kakao-avatar{width:30px;height:30px;border-radius:10px;background:#2f3e4e;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .kakao-row.me .kakao-avatar{display:none}
   .kakao-content{display:flex;flex-direction:column}
   .kakao-row.me .kakao-content{align-items:flex-end}
@@ -363,61 +204,32 @@
   .kakao-row.other .kakao-bubble{background:#fff;color:#1d1d1f;border-top-left-radius:5px}
   .kakao-row.me .kakao-bubble{background:#fee500;color:#191919;border-top-right-radius:5px}
   .kakao-meta{font-size:9.5px;color:#54687a;margin-bottom:2px;white-space:nowrap}
-  .kakao-inputbar{
-    height:46px;background:#fff;border-top:1px solid rgba(0,0,0,.06);
-    display:flex;align-items:center;gap:7px;padding:0 11px;
-  }
+  .kakao-inputbar{height:46px;background:#fff;border-top:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:7px;padding:0 11px}
   .kakao-plus{font-size:19px;color:#7d8b99;line-height:1}
-  .kakao-input{
-    flex:1;height:30px;border-radius:16px;background:#f1f3f5;border:1px solid #e3e8ed;
-    display:flex;align-items:center;padding:0 11px;font-size:12px;color:#9aa7b4;
-  }
+  .kakao-input{flex:1;height:30px;border-radius:16px;background:#f1f3f5;border:1px solid #e3e8ed;display:flex;align-items:center;padding:0 11px;font-size:12px;color:#9aa7b4}
   .kakao-send{font-size:12px;font-weight:700;color:#8a7a00;background:#fee500;border-radius:7px;padding:5px 9px}
 
-  /* =====================================================
-     [BUBBLE] 泡泡
-     ===================================================== */
-  .bubble-phone{
-    width:100%;max-width:380px;margin:28px auto;background:#fff;border-radius:28px;
-    overflow:hidden;border:1px solid rgba(0,0,0,.08);
-    box-shadow:0 18px 46px rgba(0,0,0,.16);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
-    color:#1a1a1a;
-  }
+  /* ===== [BUBBLE] ===== */
+  .bubble-phone{width:100%;max-width:380px;margin:28px auto;background:#fff;border-radius:28px;overflow:hidden;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 46px rgba(0,0,0,.16);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;color:#1a1a1a}
   html[data-theme="dark"] .bubble-phone{box-shadow:0 18px 46px rgba(0,0,0,.55)}
-  .bubble-statusbar{
-    display:flex;justify-content:space-between;padding:8px 18px 2px;
-    font-size:11px;font-weight:700;color:#111;background:#fff;
-  }
-  .bubble-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 8px;background:#fff}
+  .bubble-statusbar{display:flex;justify-content:space-between;padding:8px 18px 2px;font-size:11px;font-weight:700;color:#111;background:#fff}
+  .bubble-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#fff}
   .bubble-topbar .b-back{font-size:20px;color:#222;line-height:1}
   .bubble-topbar .b-title-wrap{text-align:center}
   .bubble-topbar .b-title{font-size:15px;font-weight:700;letter-spacing:.6px;color:#111}
-  .bubble-topbar .b-sub{
-    margin-top:3px;font-size:11.5px;color:#6b5bd2;font-weight:600;
-    display:flex;align-items:center;justify-content:center;gap:4px;
-  }
+  .bubble-topbar .b-sub{margin-top:3px;font-size:11.5px;color:#6b5bd2;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
   .bubble-topbar .b-icons{display:flex;gap:10px;color:#333;font-size:15px}
-
   .bubble-chat{background:#f2f2f5;padding:14px 12px 18px;display:flex;flex-direction:column;gap:14px;min-height:300px}
   .bubble-row{display:flex;gap:8px;align-items:flex-start;max-width:92%}
   .bubble-row.artist{align-self:flex-start}
   .bubble-row.fan{align-self:flex-end;flex-direction:row-reverse}
-  .b-avatar{
-    width:34px;height:34px;border-radius:50%;flex-shrink:0;
-    background:conic-gradient(from 210deg,#5b7cfa,#b14df0,#ff4fa3,#5b7cfa);
-    border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);
-  }
+  .b-avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:conic-gradient(from 210deg,#5b7cfa,#b14df0,#ff4fa3,#5b7cfa);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
   .b-content{display:flex;flex-direction:column}
   .bubble-row.fan .b-content{align-items:flex-end}
   .b-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
   .b-artist-tag{font-size:9px;font-weight:800;letter-spacing:.5px;background:#a88ef5;color:#fff;padding:2px 6px;border-radius:4px}
   .b-artist-name{font-size:11.5px;font-weight:700;color:#222}
-  .b-bubble{
-    padding:9px 13px;border-radius:4px 16px 16px 16px;font-size:14px;
-    line-height:1.48;background:#fff;color:#1d1d1f;
-    box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap;word-break:break-word;
-  }
+  .b-bubble{padding:9px 13px;border-radius:4px 16px 16px 16px;font-size:14px;line-height:1.48;background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap;word-break:break-word}
   .bubble-row.fan .b-bubble{border-radius:16px 4px 16px 16px;background:#c8c3ee;color:#fff;font-weight:500;box-shadow:none}
   .b-time{font-size:10px;color:#9a9aa2;margin-top:4px;padding:0 3px}
   .bubble-row.fan .b-time{text-align:right}
@@ -428,46 +240,20 @@
   @keyframes caret{0%,100%{opacity:1}50%{opacity:0}}
   .b-send{font-size:17px;color:#c4c7cf}
 
-  /* =====================================================
-     [X] / [SNS] / [FORUM] 统一 X 深色界面
-     ===================================================== */
-  .x-page{
-    width:100%;max-width:600px;margin:28px auto;
-    background:#000;color:#e7e9ea;
-    border:1px solid #2f3336;border-radius:16px;overflow:hidden;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC",sans-serif;
-  }
-  .x-topbar{
-    display:grid;grid-template-columns:36px 1fr 36px;align-items:center;
-    padding:12px 12px 10px;background:#000;border-bottom:1px solid #2f3336;
-  }
+  /* ===== [X] / [SNS] / [FORUM] ===== */
+  .x-page{width:100%;max-width:600px;margin:28px auto;background:#000;color:#e7e9ea;border:1px solid #2f3336;border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC",sans-serif}
+  .x-topbar{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;padding:12px 12px 10px;background:#000;border-bottom:1px solid #2f3336}
   .x-back{font-size:22px;line-height:1;color:#e7e9ea;padding:0 2px;user-select:none}
   .x-top-title{text-align:center;font-size:15px;font-weight:700;color:#e7e9ea}
-
   .x-compose{display:flex;gap:10px;padding:12px 14px 10px;border-bottom:1px solid #2f3336}
-  .x-avatar{
-    width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;
-    background:linear-gradient(135deg,#5c6bc0,#26a69a);
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:14px;font-weight:700;
-  }
+  .x-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#5c6bc0,#26a69a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
   .x-compose-main{flex:1;min-width:0}
-  .x-compose-input{
-    width:100%;min-height:40px;max-height:120px;resize:none;
-    background:transparent;border:none;outline:none;
-    color:#e7e9ea;font-size:15px;line-height:1.45;
-    font-family:inherit;padding:4px 0;
-  }
+  .x-compose-input{width:100%;min-height:40px;max-height:120px;resize:none;background:transparent;border:none;outline:none;color:#e7e9ea;font-size:15px;line-height:1.45;font-family:inherit;padding:4px 0}
   .x-compose-input::placeholder{color:#71767b}
   .x-compose-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
   .x-compose-hint{font-size:11.5px;color:#71767b}
-  .x-submit{
-    border:none;border-radius:999px;padding:7px 16px;
-    background:#eff3f4;color:#0f1419;font-weight:700;font-size:14px;
-    cursor:pointer;transition:.18s;
-  }
+  .x-submit{border:none;border-radius:999px;padding:7px 16px;background:#eff3f4;color:#0f1419;font-weight:700;font-size:14px;cursor:pointer;transition:.18s}
   .x-submit:disabled{opacity:.4;cursor:not-allowed}
-
   .x-post{display:flex;gap:10px;padding:12px 14px 8px;border-bottom:1px solid #2f3336}
   .x-post:last-child{border-bottom:none}
   .x-post-body{flex:1;min-width:0}
@@ -476,12 +262,8 @@
   .x-handle{color:#71767b;font-size:13.5px}
   .x-dots{margin-left:auto;color:#71767b;font-size:18px;line-height:1;letter-spacing:1px}
   .x-text{font-size:15px;line-height:1.48;color:#e7e9ea;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
-
   .x-actions{display:flex;align-items:center;gap:24px;color:#71767b;font-size:12.5px;padding:4px 0 2px}
-  .x-act{
-    display:inline-flex;align-items:center;gap:5px;border:none;background:none;
-    color:#71767b;font-size:12.5px;cursor:pointer;padding:3px 2px;transition:color .16s;
-  }
+  .x-act{display:inline-flex;align-items:center;gap:5px;border:none;background:none;color:#71767b;font-size:12.5px;cursor:pointer;padding:3px 2px;transition:color .16s}
   .x-act svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;transition:.16s}
   .x-act:hover{color:#1d9bf0}
   .x-act.like:hover,.x-act.like.active{color:#f91880}
@@ -490,15 +272,8 @@
   .x-act.dislike.active svg{fill:#8ecdf8;stroke:#8ecdf8}
   .x-more{text-align:center;padding:14px 12px;color:#e7e9ea;font-weight:700;font-size:14.5px;border-top:1px solid #2f3336}
 
-  /* =====================================================
-     [YOUTUBE] 纯评论区
-     ===================================================== */
-  .yt-page{
-    width:100%;max-width:600px;margin:28px auto;
-    background:#0f0f0f;color:#f1f1f1;
-    border:1px solid #272727;border-radius:16px;overflow:hidden;
-    font-family:Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;
-  }
+  /* ===== [YOUTUBE] ===== */
+  .yt-page{width:100%;max-width:600px;margin:28px auto;background:#0f0f0f;color:#f1f1f1;border:1px solid #272727;border-radius:16px;overflow:hidden;font-family:Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
   .yt-topbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0f0f0f;border-bottom:1px solid #222}
   .yt-burger{width:18px;height:16px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
   .yt-burger span{display:block;height:2px;background:#f1f1f1;border-radius:2px}
@@ -506,40 +281,25 @@
   .yt-play{width:25px;height:17px;border-radius:4px;background:#ff0000;display:flex;align-items:center;justify-content:center}
   .yt-play svg{width:8px;height:8px;fill:#fff}
   .yt-brand-txt{font-size:16px;font-weight:700;letter-spacing:-.4px;color:#fff}
-  .yt-search{
-    flex:1;height:32px;border-radius:16px;background:#121212;
-    border:1px solid #303030;display:flex;align-items:center;
-    padding:0 12px;color:#888;font-size:13px;min-width:0;
-  }
+  .yt-search{flex:1;height:32px;border-radius:16px;background:#121212;border:1px solid #303030;display:flex;align-items:center;padding:0 12px;color:#888;font-size:13px;min-width:0}
   .yt-search span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .yt-search .cam{color:#f1f1f1;font-size:14px;padding-left:8px;border-left:1px solid #303030}
   .yt-mic{width:30px;height:30px;border-radius:50%;background:#272727;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .yt-mic svg{width:14px;height:14px;fill:#f1f1f1}
   .yt-dots{color:#f1f1f1;font-size:19px;padding:0 2px;line-height:1}
-
   .yt-comments-head{display:flex;align-items:center;gap:14px;padding:12px 14px 8px;font-size:15px;color:#f1f1f1}
   .yt-comments-head strong{font-weight:700}
   .yt-sort{display:inline-flex;align-items:center;gap:5px;color:#aaa;font-size:12.5px}
   .yt-sort svg{width:15px;height:15px;stroke:#aaa;fill:none;stroke-width:1.7}
-
   .yt-add{display:flex;align-items:center;gap:11px;padding:4px 14px 12px}
   .yt-add-avatar{width:26px;height:26px;border-radius:50%;background:#7ea6e0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .yt-add-avatar svg{width:18px;height:18px;fill:#2f5c9e}
-  .yt-add-input{
-    flex:1;font-size:13.5px;color:#f1f1f1;
-    border:none;border-bottom:1px solid #333;background:transparent;
-    padding:4px 0;outline:none;font-family:inherit;
-  }
+  .yt-add-input{flex:1;font-size:13.5px;color:#f1f1f1;border:none;border-bottom:1px solid #333;background:transparent;padding:4px 0;outline:none;font-family:inherit}
   .yt-add-input::placeholder{color:#aaa}
   .yt-send-btn{border:none;border-radius:999px;padding:5px 12px;background:#3ea6ff;color:#0f0f0f;font-weight:700;font-size:12px;cursor:pointer}
   .yt-send-btn:disabled{opacity:.35;cursor:not-allowed}
-
   .yt-item{padding:12px 14px 8px;display:flex;gap:11px;align-items:flex-start}
-  .yt-avatar{
-    width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:700;color:#fff;background:#3b5b82;
-  }
+  .yt-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;background:#3b5b82}
   .yt-main{flex:1;min-width:0}
   .yt-meta-line{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:3px}
   .yt-user{color:#f1f1f1;font-weight:500}
@@ -549,16 +309,12 @@
   .yt-act{display:inline-flex;align-items:center;gap:5px;border:none;background:none;color:#aaa;font-size:12px;cursor:pointer;padding:2px 0}
   .yt-act svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
   .yt-act:hover{color:#fff}
-  .yt-act.like.active{color:#3ea6ff}
-  .yt-act.like.active svg{fill:#3ea6ff;stroke:#3ea6ff}
-  .yt-act.dislike.active{color:#3ea6ff}
-  .yt-act.dislike.active svg{fill:#3ea6ff;stroke:#3ea6ff}
+  .yt-act.like.active,.yt-act.dislike.active{color:#3ea6ff}
+  .yt-act.like.active svg,.yt-act.dislike.active svg{fill:#3ea6ff;stroke:#3ea6ff}
   .yt-reply-btn{border:none;background:none;color:#aaa;font-size:12px;cursor:pointer;padding:2px 0}
   .yt-reply-btn:hover{color:#fff}
 
-  /* =====================================================
-     [NEWS]
-     ===================================================== */
+  /* ===== [NEWS] ===== */
   .news-window{margin:26px 0;border-radius:12px;background:#fff;border:1px solid rgba(20,30,50,.12);overflow:hidden;font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .news-window{background:#1e232d;color:#e2e6ef;border-color:rgba(255,255,255,.12)}
   .news-header{display:flex;justify-content:space-between;padding:10px 14px;background:#f3f5f8;border-bottom:1px solid rgba(0,0,0,.07);font-size:11.5px;letter-spacing:1px;color:#556070;font-weight:600}
@@ -569,83 +325,27 @@
   .news-rank{flex-shrink:0;width:21px;height:21px;border-radius:5px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
   .news-title{font-size:14.5px;font-weight:600;line-height:1.5;color:var(--ink)}
   .news-title.hot{color:#b53c3c}
-  html[data-theme="dark"] .news-title.hot{color:#ff8a8a}
   .news-meta{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
   .news-comments{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f6f7f9;font-size:12.5px;line-height:1.6;color:#4a5260}
-  html[data-theme="dark"] .news-comments{background:#242a34;color:#b6c0cf}
 
-  /* =====================================================
-     章节弹窗（恢复截图里的圆角卡片 + 动物小巧思）
-     ===================================================== */
-  .overlay{
-    display:none;position:fixed;inset:0;background:rgba(10,15,25,.52);
-    z-index:140;backdrop-filter:blur(4px);
-  }
+  /* ===== 章节弹窗 / 抽屉 / 设置 ===== */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(10,15,25,.52);z-index:140;backdrop-filter:blur(4px)}
   .overlay.show{display:block}
-
-  .drawer{
-    position:fixed;top:0;left:0;width:280px;max-width:82vw;height:100vh;
-    background:var(--sidebar);color:#cbd5e1;z-index:150;
-    transform:translateX(-100%);transition:transform .24s ease;
-    display:flex;flex-direction:column;font-family:var(--sans);
-  }
+  .drawer{position:fixed;top:0;left:0;width:280px;max-width:82vw;height:100vh;background:var(--sidebar);color:#cbd5e1;z-index:150;transform:translateX(-100%);transition:transform .24s ease;display:flex;flex-direction:column;font-family:var(--sans)}
   .drawer.open{transform:translateX(0)}
 
-  /* 章节居中弹窗（与 mixed-final-preview 一致） */
-  .chapter-overlay{
-    position:fixed;inset:0;z-index:240;
-    background:rgba(4,8,14,.72);backdrop-filter:blur(8px);
-    display:none;align-items:center;justify-content:center;
-    padding:20px;overscroll-behavior:contain;
-  }
+  .chapter-overlay{position:fixed;inset:0;z-index:240;background:rgba(4,8,14,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;overscroll-behavior:contain}
   .chapter-overlay.open{display:flex}
-  .chapter-panel{
-    width:min(430px,92vw);max-height:80vh;overflow-y:auto;
-    background:#0a121b;border:1px solid rgba(229,196,141,.28);
-    border-radius:10px;padding:18px 16px;
-    box-shadow:0 26px 70px rgba(0,0,0,.65);
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-    touch-action:pan-y;
-  }
-  .chapter-panel-head{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:12px;font-family:var(--mono);
-    font-size:11.5px;letter-spacing:2px;color:var(--amber);
-  }
-  .chapter-panel-head button{
-    background:none;border:none;color:#9fb0c2;font-size:18px;cursor:pointer;line-height:1;
-  }
+  .chapter-panel{width:min(430px,92vw);max-height:80vh;overflow-y:auto;background:#0a121b;border:1px solid rgba(229,196,141,.28);border-radius:10px;padding:18px 16px;box-shadow:0 26px 70px rgba(0,0,0,.65);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .chapter-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--amber)}
+  .chapter-panel-head button{background:none;border:none;color:#9fb0c2;font-size:18px;cursor:pointer;line-height:1}
   .chapter-list{display:flex;flex-direction:column;gap:6px}
-  .chapter-list button{
-    display:flex;align-items:center;justify-content:space-between;
-    text-align:left;padding:10px 12px;border-radius:6px;
-    border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);
-    color:#dce5ee;font-family:var(--mono);font-size:12px;letter-spacing:1.1px;
-    cursor:pointer;transition:.2s;
-  }
-  .chapter-list button:hover{
-    border-color:var(--amber);color:var(--amber);
-    background:rgba(229,196,141,.06);
-  }
-  .chapter-list .animal-icon{
-    width:34px;height:24px;flex-shrink:0;color:#e9cfa2;
-    transition:transform .22s ease,color .22s ease;
-  }
-  .chapter-list button:hover .animal-icon{
-    transform:translateY(-1px) scale(1.08);color:#f4dcb4;
-  }
+  .chapter-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#dce5ee;font-family:var(--mono);font-size:12px;letter-spacing:1.1px;cursor:pointer;transition:.2s}
+  .chapter-list button:hover{border-color:var(--amber);color:var(--amber);background:rgba(229,196,141,.06)}
+  .chapter-list .animal-icon{width:34px;height:24px;flex-shrink:0;color:#e9cfa2;transition:transform .22s ease,color .22s ease}
+  .chapter-list button:hover .animal-icon{transform:translateY(-1px) scale(1.08);color:#f4dcb4}
 
-  /* 设置弹窗 */
-  .settings-modal{
-    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:min(350px,88vw);background:var(--paper);color:var(--ink);
-    border:1px solid rgba(0,0,0,.14);border-radius:14px;
-    padding:20px 18px;z-index:260;
-    box-shadow:0 20px 60px rgba(0,0,0,.3);
-    display:none;font-family:var(--sans);
-    overscroll-behavior:contain;
-  }
+  .settings-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(350px,88vw);background:var(--paper);color:var(--ink);border:1px solid rgba(0,0,0,.14);border-radius:14px;padding:20px 18px;z-index:260;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none;font-family:var(--sans);overscroll-behavior:contain}
   html[data-theme="dark"] .settings-modal{border-color:rgba(255,255,255,.14)}
   .settings-modal.show{display:block}
   .settings-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
@@ -653,14 +353,8 @@
   .setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid rgba(0,0,0,.07);font-size:13.5px}
   html[data-theme="dark"] .setting-row{border-top-color:rgba(255,255,255,.08)}
   .size-controls{display:flex;align-items:center;gap:8px}
-  .size-btn,.setting-btn{
-    padding:5px 11px;border-radius:7px;border:1px solid rgba(0,0,0,.14);
-    background:rgba(255,255,255,.7);color:var(--ink);font-size:13px;cursor:pointer;
-    font-family:var(--sans);
-  }
-  html[data-theme="dark"] .size-btn,
-  html[data-theme="dark"] .setting-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
-  .size-btn:hover,.setting-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .size-btn,.setting-btn{padding:5px 11px;border-radius:7px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.7);color:var(--ink);font-size:13px;cursor:pointer;font-family:var(--sans)}
+  html[data-theme="dark"] .size-btn,html[data-theme="dark"] .setting-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
 
   @media (max-width:860px){
     .sidebar{display:none}
@@ -681,28 +375,17 @@
 </head>
 <body>
 
-<!-- =====================================================
-     封面页
-     ===================================================== -->
 <section class="cover-page" id="coverPage">
   <div class="cover-ambient"></div>
-
-  <div class="cover-bleed">
-    <div class="cover-bleed-wrap">
-      <img id="coverArtImg" class="cover-art-img" alt="THE DAWN">
-    </div>
-  </div>
-
+  <div class="cover-bleed"><div class="cover-bleed-wrap"><img id="coverArtImg" class="cover-art-img" alt="THE DAWN"></div></div>
   <div class="cover-bond">
     <svg viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
       <path d="M120 620 C 320 460, 500 590, 680 360 C 790 225, 880 200, 990 145" stroke-width="1.2"/>
       <path d="M70 190 C 260 290, 450 150, 660 265 C 800 340, 900 300, 1000 365" stroke-width="1"/>
     </svg>
   </div>
-
   <div class="cover-grain"></div>
   <div class="cover-vignette"></div>
-
   <div class="cover-top-mini">THE DAWN // HAPPIEST ENDING</div>
 
   <div class="cover-tools">
@@ -713,29 +396,18 @@
         <path d="M12 6.2v2.1M6.4 8.8l1.4 1.2M17.6 8.8l-1.4 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       </svg>
     </button>
-    <button class="tool-btn sky" id="coverSkyBtn" title="Settings">
-      <span class="dot"></span>
-    </button>
+    <button class="tool-btn sky" id="coverSkyBtn" title="Settings"><span class="dot"></span></button>
   </div>
 
   <div class="cover-content">
     <div class="cover-kicker">LOVE &amp; REDEMPTION // IDOL REBIRTH</div>
     <div class="cover-title-en"><span>UNKNOWN</span><span>IDOL TYCOON</span></div>
     <div class="cover-sub">A DEVIL PD'S SECOND CHANCE</div>
-
     <nav class="cover-menu">
-      <button class="menu-item primary" id="coverNewGame">
-        <span class="line"></span>NEW GAME<small>START READING</small>
-      </button>
-      <button class="menu-item" id="coverChapters">
-        <span class="line"></span>CHAPTERS<small>SAVE FILES</small>
-      </button>
-      <button class="menu-item" id="coverStyleDemo">
-        <span class="line"></span>STYLE DEMO<small>X / YOUTUBE / BUBBLE</small>
-      </button>
-      <button class="menu-item" id="coverSettings">
-        <span class="line"></span>SETTINGS<small>FONT / THEME</small>
-      </button>
+      <button class="menu-item primary" id="coverNewGame"><span class="line"></span>NEW GAME<small>START READING</small></button>
+      <button class="menu-item" id="coverChapters"><span class="line"></span>CHAPTERS<small>SAVE FILES</small></button>
+      <button class="menu-item" id="coverStyleDemo"><span class="line"></span>STYLE DEMO<small>X / YOUTUBE / BUBBLE</small></button>
+      <button class="menu-item" id="coverSettings"><span class="line"></span>SETTINGS<small>FONT / THEME</small></button>
     </nav>
   </div>
 
@@ -745,19 +417,12 @@
   </div>
 </section>
 
-<!-- =====================================================
-     阅读页
-     ===================================================== -->
 <div class="reader-layout hidden" id="readerLayout">
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <h1>混账PD<br>作为偶像生存</h1>
-      <p>个人收藏 · 请勿转载</p>
-    </div>
+    <div class="sidebar-header"><h1>混账PD<br>作为偶像生存</h1><p>个人收藏 · 请勿转载</p></div>
     <button class="sidebar-home-btn" id="backCoverBtn1">← 返回封面</button>
     <nav class="chapter-nav" id="chapterNav"></nav>
   </aside>
-
   <main class="main-area">
     <div class="reader-top-tools">
       <button class="tool-btn dawn" id="readerDawnBtn" title="Day / Dawn">
@@ -767,84 +432,80 @@
           <path d="M12 6.2v2.1M6.4 8.8l1.4 1.2M17.6 8.8l-1.4 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
         </svg>
       </button>
-      <button class="tool-btn sky" id="readerSkyBtn" title="Settings">
-        <span class="dot"></span>
-      </button>
+      <button class="tool-btn sky" id="readerSkyBtn" title="Settings"><span class="dot"></span></button>
     </div>
-
     <article class="reader">
       <div class="chapter-label" id="chapterLabel">Chapter 01</div>
       <div class="chapter-content" id="chapterContent"></div>
     </article>
-
     <nav class="chapter-footer" id="chapterFooter"></nav>
   </main>
 </div>
 
-<!-- 章节弹窗（卡片 + 动物图标） -->
 <div class="chapter-overlay" id="chapterOverlay">
   <div class="chapter-panel" id="chapterPanel">
-    <div class="chapter-panel-head">
-      <span>CHAPTERS // SAVE FILES</span>
-      <button id="closeChapters">×</button>
-    </div>
+    <div class="chapter-panel-head"><span>CHAPTERS // SAVE FILES</span><button id="closeChapters">×</button></div>
     <div class="chapter-list" id="chapterList"></div>
   </div>
 </div>
 
-<!-- 旧抽屉仍保留用于侧栏/返回等，但不再作为主要章节弹窗 -->
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
-  <div class="sidebar-header">
-    <h1>混账PD<br>作为偶像生存</h1>
-    <p>目录索引 · CHAPTERS</p>
-  </div>
+  <div class="sidebar-header"><h1>混账PD<br>作为偶像生存</h1><p>目录索引 · CHAPTERS</p></div>
   <button class="sidebar-home-btn" id="backCoverBtn2">← 返回封面</button>
   <nav class="chapter-nav" id="drawerNav"></nav>
 </aside>
 
-<!-- 设置弹窗 -->
 <div class="settings-modal" id="settingsModal">
-  <div class="settings-title">
-    <span>阅读设置</span>
-    <button class="settings-close" id="settingsClose">×</button>
-  </div>
-  <div class="setting-row">
-    <span>正文大小</span>
-    <div class="size-controls">
-      <button class="size-btn" id="fontSmaller">A-</button>
-      <span id="fontSizeLabel">16.5px</span>
-      <button class="size-btn" id="fontBigger">A+</button>
-    </div>
-  </div>
-  <div class="setting-row">
-    <span>昼夜模式</span>
-    <button class="setting-btn" id="toggleThemeBtn">切换</button>
-  </div>
-  <div class="setting-row">
-    <span>章节列表</span>
-    <button class="setting-btn" id="openTocFromSettings">打开章节</button>
-  </div>
-  <div class="setting-row">
-    <span>页面</span>
-    <button class="setting-btn" id="backCoverBtn3">返回封面</button>
-  </div>
+  <div class="settings-title"><span>阅读设置</span><button class="settings-close" id="settingsClose">×</button></div>
+  <div class="setting-row"><span>正文大小</span><div class="size-controls"><button class="size-btn" id="fontSmaller">A-</button><span id="fontSizeLabel">16.5px</span><button class="size-btn" id="fontBigger">A+</button></div></div>
+  <div class="setting-row"><span>昼夜模式</span><button class="setting-btn" id="toggleThemeBtn">切换</button></div>
+  <div class="setting-row"><span>章节列表</span><button class="setting-btn" id="openTocFromSettings">打开章节</button></div>
+  <div class="setting-row"><span>页面</span><button class="setting-btn" id="backCoverBtn3">返回封面</button></div>
 </div>
 
+<!-- 多文件章节加载：book.js ~ book5.js -->
 <script src="book.js"></script>
+<script src="book2.js"></script>
+<script src="book3.js"></script>
+<script src="book4.js"></script>
+<script src="book5.js"></script>
+
 <script>
-/* ================= 基础工具 ================= */
-function escapeHtml(s){
-  return String(s)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;");
-}
-function splitParts(line){
-  return line.split("|").map(s=>s.trim());
+/* ================= 多文件章节合并（兼容各种格式） ================= */
+function getAllChapters(){
+  let list = [];
+  function pushFrom(obj){
+    if(!obj) return;
+    if(Array.isArray(obj)){ list = list.concat(obj); return; }
+    if(Array.isArray(obj.chapters)){ list = list.concat(obj.chapters); return; }
+    if(Array.isArray(obj.data)){ list = list.concat(obj.data); return; }
+  }
+  try{ if(typeof NOVEL !== "undefined") pushFrom(NOVEL); }catch(e){}
+  ["NOVEL2","NOVEL_2","BOOK2","book2","CHAPTERS2","NOVEL3","NOVEL_3","BOOK3","book3","CHAPTERS3","NOVEL4","NOVEL_4","BOOK4","book4","CHAPTERS4","NOVEL5","NOVEL_5","BOOK5","book5","CHAPTERS5"].forEach(name=>{
+    try{ if(typeof window[name] !== "undefined") pushFrom(window[name]); }catch(e){}
+    try{
+      // eslint-disable-next-line no-eval
+      const val = eval(name);
+      if(val) pushFrom(val);
+    }catch(e){}
+  });
+  // 去重
+  const seen = new Set(), out = [];
+  for(const ch of list){
+    if(!ch) continue;
+    const key = ch.id || ch.title || (ch.content ? ch.content.slice(0,60) : Math.random());
+    if(!seen.has(key)){ seen.add(key); out.push(ch); }
+  }
+  return out;
 }
 
-/* ================= 章节动物：狼、兔、鹿、狐狸、小狗 ================= */
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function splitParts(line){ return line.split("|").map(s=>s.trim()); }
+
+/* ================= 动物图标 ================= */
 const ANIMALS = {
   wolf:`<svg class="animal-icon" viewBox="0 0 36 28" fill="none"><path d="M10.8 11.2L11.6 5.4L15 9.2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M25.2 11.2L24.4 5.4L21 9.2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 14.6C10 10.8 12.8 9.4 16 9.4C19.2 9.4 22 10.8 22 14.6C22 17.2 20.6 19.2 18.6 20.1L17 21.4L15 20.2L13 21.4L11.4 20.1C9.4 19.2 10 17.2 10 14.6Z" stroke="currentColor" stroke-width="1.45" fill="rgba(233,207,162,.08)" stroke-linejoin="round"/><circle cx="14" cy="14.4" r=".95" fill="currentColor"/><circle cx="18" cy="14.4" r=".95" fill="currentColor"/><path d="M15.2 16.4h1.6l-.8.9-.8-.9Z" fill="currentColor"/><path d="M16 17.3v.9M14.9 18.5c.4.4.8.4 1.1 0M17.1 18.5c-.4.4-.8.4-1.1 0" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/><path d="M11.6 16.2h1.2M19.2 16.2h1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>`,
   bunny:`<svg class="animal-icon" viewBox="0 0 36 28" fill="none"><path d="M11.4 11.4C10.4 5.6 11.8 2.6 13.4 5.4C14.3 7 14.4 9.4 14.2 11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M18.2 11C18.6 5 20.6 2.4 21.6 5.6C22.1 7.4 21.4 9.6 20.6 11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.6 15.6C10.6 12 13.2 10.2 16.2 10.2C19.2 10.2 21.8 12 21.8 15.6C21.8 19 19.2 21 16.2 21C13.2 21 10.6 19 10.6 15.6Z" stroke="currentColor" stroke-width="1.45" fill="rgba(233,207,162,.08)"/><circle cx="14.2" cy="15.3" r=".95" fill="currentColor"/><circle cx="18.2" cy="15.3" r=".95" fill="currentColor"/><path d="M15.4 17.3Q16.2 18.2 17 17.3" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M11.9 17h1.3M19.2 17h1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".52"/><path d="M13.9 22.2c0 1 .8 1.5 1.6 1.5M18.5 22.2c0 1-.8 1.5-1.6 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M25.4 8.4l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5.5-1.3Z" fill="currentColor" opacity=".85"/></svg>`,
@@ -853,33 +514,23 @@ const ANIMALS = {
   puppy:`<svg class="animal-icon" viewBox="0 0 36 28" fill="none"><path d="M11 11.4C8.6 11.2 7.6 13.2 8.8 14.8C9.6 15.8 11.2 15.8 12.2 14.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M21.2 11.4C23.6 11.2 24.6 13.2 23.4 14.8C22.6 15.8 21 15.8 20 14.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11.2 15C11.2 11.6 13.4 10 16.2 10C19 10 21.2 11.6 21.2 15C21.2 18.4 19 20.6 16.2 20.6C13.4 20.6 11.2 18.4 11.2 15Z" stroke="currentColor" stroke-width="1.45" fill="rgba(233,207,162,.08)"/><circle cx="14.2" cy="15" r=".95" fill="currentColor"/><circle cx="18.2" cy="15" r=".95" fill="currentColor"/><ellipse cx="16.2" cy="17" rx="1" ry=".7" fill="currentColor"/><path d="M16.2 17.7v.8M15.1 18.8c.4.4.8.4 1.1 0M17.3 18.8c-.4.4-.8.4-1.1 0" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/><path d="M12.1 16.5h1.2M19.1 16.5h1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".52"/><path d="M14 22c0 .9.7 1.4 1.4 1.4M18.4 22c0 .9-.7 1.4-1.4 1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`
 };
 const ANIMAL_ORDER = ["wolf","bunny","deer","fox","puppy"];
-function getAnimalSvg(index){
-  return ANIMALS[ANIMAL_ORDER[index % ANIMAL_ORDER.length]];
-}
+function getAnimalSvg(i){ return ANIMALS[ANIMAL_ORDER[i % ANIMAL_ORDER.length]]; }
 
-/* ================= [SYSTEM] ================= */
+/* ================= 各模块渲染 ================= */
 function renderSystem(lines){
   const html = lines.map(raw=>{
     const line = raw.trim();
     if(!line) return `<div style="height:6px"></div>`;
-    if(/^接受现实\s*\d+\s*\/\s*\d+/.test(line)){
-      return `<div class="sys-progress"><span class="sys-title">${escapeHtml(line)}</span><div class="sys-bar"><span style="width:0%"></span></div></div>`;
-    }
+    if(/^接受现实\s*\d+\s*\/\s*\d+/.test(line)) return `<div class="sys-progress"><span class="sys-title">${escapeHtml(line)}</span><div class="sys-bar"><span style="width:0%"></span></div></div>`;
     if(/^成功时/.test(line)) return `<div class="sys-line sys-success">✔ ${escapeHtml(line)}</div>`;
     if(/^失败时/.test(line)) return `<div class="sys-line sys-fail">✖ ${escapeHtml(line)}</div>`;
-    if(/任务送达|现实认知时刻|主线剧情|选项|属性|突发任务|任务完成|叮/.test(line)){
-      return `<div class="sys-line sys-title">${escapeHtml(line)}</div>`;
-    }
+    if(/任务送达|现实认知时刻|主线剧情|选项|属性|突发任务|任务完成|叮/.test(line)) return `<div class="sys-line sys-title">${escapeHtml(line)}</div>`;
     if(/[‘“]/.test(line)) return `<div class="sys-line sys-quote">${escapeHtml(line)}</div>`;
     return `<div class="sys-line">${escapeHtml(line)}</div>`;
   }).join("");
-  return `<div class="system-window">
-    <div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>
-    ${html}
-  </div>`;
+  return `<div class="system-window"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
 }
 
-/* ================= [LYRIC] ================= */
 function renderLyric(lines){
   const arr = lines.map(l=>l.trim()).filter(Boolean);
   if(arr[0] && /^[A-Z0-9 ·\-]+$/.test(arr[0])) arr.shift();
@@ -887,135 +538,53 @@ function renderLyric(lines){
   return `<div class="lyric-block">${arr.map(l=>`<div class="lyric-line">${escapeHtml(l)}</div>`).join("")}</div>`;
 }
 
-/* ================= [CHAT] ================= */
 function renderChat(lines){
   const clean = lines.map(l=>l.trim()).filter(Boolean);
   let title = "KakaoTalk";
   if(clean[0] && !/^([^:：]+)[:：]/.test(clean[0])) title = clean.shift();
   const rows = clean.map((line,i)=>{
     const m = line.match(/^([^:：]+)[:：](.+)$/);
-    if(!m){
-      return `<div class="kakao-row other"><div class="kakao-avatar">?</div><div class="kakao-content"><div class="kakao-bubble-line"><div class="kakao-bubble">${escapeHtml(line)}</div></div></div></div>`;
-    }
+    if(!m) return `<div class="kakao-row other"><div class="kakao-avatar">?</div><div class="kakao-content"><div class="kakao-bubble-line"><div class="kakao-bubble">${escapeHtml(line)}</div></div></div></div>`;
     const name = m[1].trim(), msg = m[2].trim(), isMe = name === "我";
     const meta = (i === clean.length - 1 || isMe) ? "1" : "";
-    if(isMe){
-      return `<div class="kakao-row me"><div class="kakao-content"><div class="kakao-bubble-line"><div class="kakao-bubble">${escapeHtml(msg)}</div>${meta?`<span class="kakao-meta">${meta}</span>`:""}</div></div></div>`;
-    }
+    if(isMe) return `<div class="kakao-row me"><div class="kakao-content"><div class="kakao-bubble-line"><div class="kakao-bubble">${escapeHtml(msg)}</div>${meta?`<span class="kakao-meta">${meta}</span>`:""}</div></div></div>`;
     return `<div class="kakao-row other"><div class="kakao-avatar">${escapeHtml(name.slice(0,1))}</div><div class="kakao-content"><div class="kakao-name">${escapeHtml(name)}</div><div class="kakao-bubble-line"><div class="kakao-bubble">${escapeHtml(msg)}</div>${meta?`<span class="kakao-meta">${meta}</span>`:""}</div></div></div>`;
   }).join("");
-  return `<div class="kakao-window">
-    <div class="kakao-topbar"><div class="left"><span class="kakao-back">‹</span><span>${escapeHtml(title)}</span></div><div class="kakao-icons">🔍 ⋮</div></div>
-    <div class="kakao-body">${rows}</div>
-    <div class="kakao-inputbar"><span class="kakao-plus">＋</span><div class="kakao-input">输入消息…</div><span class="kakao-send">发送</span></div>
-  </div>`;
+  return `<div class="kakao-window"><div class="kakao-topbar"><div class="left"><span class="kakao-back">‹</span><span>${escapeHtml(title)}</span></div><div class="kakao-icons">🔍 ⋮</div></div><div class="kakao-body">${rows}</div><div class="kakao-inputbar"><span class="kakao-plus">＋</span><div class="kakao-input">输入消息…</div><span class="kakao-send">发送</span></div></div>`;
 }
 
-/* ================= [BUBBLE] ================= */
 function renderBubble(lines){
   const raw = lines.map(l=>l.trim()).filter(Boolean);
-  let artist = "THE DAWN", group = "bubble";
-  let msgs = [];
+  let artist = "THE DAWN", group = "bubble", msgs = [];
   raw.forEach((line, i)=>{
     if(i === 0 && !/^([^:：]+)[:：]/.test(line)){
-      const p = splitParts(line);
-      artist = p[0] || artist;
-      if(p[1]) group = p[1];
-      return;
+      const p = splitParts(line); artist = p[0] || artist; if(p[1]) group = p[1]; return;
     }
-    if(/^系统[:：]/.test(line)){
-      msgs.push({type:"sys", text: line.replace(/^系统[:：]\s*/,"")});
-      return;
-    }
+    if(/^系统[:：]/.test(line)){ msgs.push({type:"sys", text: line.replace(/^系统[:：]\s*/,"")}); return; }
     const m = line.match(/^([^:：]+)[:：](.+)$/);
     if(m){
       const name = m[1].trim(), text = m[2].trim();
       const isFan = /^(我|粉丝|用户)$/.test(name);
       msgs.push({type: isFan ? "fan" : "artist", name, text});
-    } else {
-      msgs.push({type:"artist", name: artist, text: line});
-    }
+    } else msgs.push({type:"artist", name: artist, text: line});
   });
-
   const rows = msgs.map((m, i)=>{
     if(m.type === "sys") return `<div class="bubble-sys">${escapeHtml(m.text)}</div>`;
     const isFan = m.type === "fan";
     const time = (i === msgs.length - 1 || isFan) ? "刚刚" : "";
-    if(isFan){
-      return `<div class="bubble-row fan">
-        <div class="b-content">
-          <div class="b-bubble">${escapeHtml(m.text)}</div>
-          <div class="b-time">${time}</div>
-        </div>
-      </div>`;
-    }
-    return `<div class="bubble-row artist">
-      <div class="b-avatar"></div>
-      <div class="b-content">
-        <div class="b-head"><span class="b-artist-tag">ARTIST</span><span class="b-artist-name">${escapeHtml(m.name)}</span></div>
-        <div class="b-bubble">${escapeHtml(m.text)}</div>
-        <div class="b-time">${time}</div>
-      </div>
-    </div>`;
+    if(isFan) return `<div class="bubble-row fan"><div class="b-content"><div class="b-bubble">${escapeHtml(m.text)}</div><div class="b-time">${time}</div></div></div>`;
+    return `<div class="bubble-row artist"><div class="b-avatar"></div><div class="b-content"><div class="b-head"><span class="b-artist-tag">ARTIST</span><span class="b-artist-name">${escapeHtml(m.name)}</span></div><div class="b-bubble">${escapeHtml(m.text)}</div><div class="b-time">${time}</div></div></div>`;
   }).join("");
-
-  return `<div class="bubble-phone">
-    <div class="bubble-statusbar"><span>12:30</span><span>▮▮▮ 100%</span></div>
-    <div class="bubble-topbar">
-      <span class="b-back">‹</span>
-      <div class="b-title-wrap">
-        <div class="b-title">${escapeHtml(artist)}</div>
-        <div class="b-sub">${escapeHtml(group)} <span>♥</span> + 100</div>
-      </div>
-      <div class="b-icons"><span>⌕</span><span>⋮</span></div>
-    </div>
-    <div class="bubble-chat">${rows}</div>
-    <div class="bubble-inputbar">
-      <div class="b-input">回复消息…</div>
-      <span class="b-send">▷</span>
-    </div>
-  </div>`;
+  return `<div class="bubble-phone"><div class="bubble-statusbar"><span>12:30</span><span>▮▮▮ 100%</span></div><div class="bubble-topbar"><span class="b-back">‹</span><div class="b-title-wrap"><div class="b-title">${escapeHtml(artist)}</div><div class="b-sub">${escapeHtml(group)} <span>♥</span> + 100</div></div><div class="b-icons"><span>⌕</span><span>⋮</span></div></div><div class="bubble-chat">${rows}</div><div class="bubble-inputbar"><div class="b-input">回复消息…</div><span class="b-send">▷</span></div></div>`;
 }
 
-/* ================= [X] ================= */
 function xPostHtml({name, handle, text, likes=0, dislikes=0, replies=0}){
-  return `<div class="x-post">
-    <div class="x-avatar">${escapeHtml((name||"X").slice(0,1))}</div>
-    <div class="x-post-body">
-      <div class="x-user-line">
-        <span class="x-name">${escapeHtml(name)}</span>
-        <span class="x-handle">${escapeHtml(handle)}</span>
-        <span class="x-dots">···</span>
-      </div>
-      <div class="x-text">${escapeHtml(text)}</div>
-      <div class="x-actions">
-        <button class="x-act reply" data-handle="${escapeHtml(handle.split(" ")[0] || "")}">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span>${replies}</span>
-        </button>
-        <button class="x-act retweet">
-          <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </button>
-        <button class="x-act like" data-base="${likes}">
-          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="count">${likes}</span>
-        </button>
-        <button class="x-act dislike" data-base="${dislikes}">
-          <svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count">${dislikes}</span>
-        </button>
-        <button class="x-act share">
-          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>`;
+  return `<div class="x-post"><div class="x-avatar">${escapeHtml((name||"X").slice(0,1))}</div><div class="x-post-body"><div class="x-user-line"><span class="x-name">${escapeHtml(name)}</span><span class="x-handle">${escapeHtml(handle)}</span><span class="x-dots">···</span></div><div class="x-text">${escapeHtml(text)}</div><div class="x-actions"><button class="x-act reply" data-handle="${escapeHtml(handle.split(" ")[0]||"")}"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>${replies}</span></button><button class="x-act retweet"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button><button class="x-act like" data-base="${likes}"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">${likes}</span></button><button class="x-act dislike" data-base="${dislikes}"><svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count">${dislikes}</span></button><button class="x-act share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div></div></div>`;
 }
 
 function renderX(lines){
   const raw = lines.map(l=>l.trim()).filter(Boolean);
   let main = null, replies = [];
-
   raw.forEach((line, idx)=>{
     if(/^[-·]\s*/.test(line) && !/^[-·]{3,}$/.test(line)){
       const p = splitParts(line.replace(/^[-·]\s*/,""));
@@ -1027,68 +596,25 @@ function renderX(lines){
     if(idx === 0 && line.includes("|")){
       const p = splitParts(line);
       if(p.length >= 3 && /浏览|推荐|TheQoo|Pann|论坛|热帖/i.test(p[2])){
-        main = {name:p[0]||"TheQoo", handle:`@forum_hot · ${p[2]}`, text:p[1], likes:380, replies:2};
-        return;
+        main = {name:p[0]||"TheQoo", handle:`@forum_hot · ${p[2]}`, text:p[1], likes:380, replies:2}; return;
       }
       if(p.length >= 2){
-        main = {name:p[0], handle:`${p[1]} · 刚刚`, text:"", likes:parseInt((p[2]||"0").replace(/[^\d]/g,""),10)||0, replies:0};
-        return;
+        main = {name:p[0], handle:`${p[1]} · 刚刚`, text:"", likes:parseInt((p[2]||"0").replace(/[^\d]/g,""),10)||0, replies:0}; return;
       }
     }
     if(/^\[图片\]|^（图片）|^\[照片\]/.test(line)) return;
     if(!main) main = {name:"X 网友", handle:"@x_user · 刚刚", text:line, likes:0, replies:0};
     else main.text += (main.text ? "\n" : "") + line;
   });
-
   if(!main) main = {name:"X 网友", handle:"@x_user · 刚刚", text:raw.join("\n")||"……", likes:0, replies:replies.length};
   main.replies = replies.length || main.replies || 0;
-
-  const listHtml = [
-    xPostHtml(main),
-    ...replies.map(r=>xPostHtml({name:r.name, handle:r.handle, text:r.text, likes:r.likes, dislikes:0, replies:0}))
-  ].join("");
-
-  return `<div class="x-page" data-x-module>
-    <div class="x-topbar"><span class="x-back">‹</span><div class="x-top-title">发帖</div><span></span></div>
-    <div class="x-compose">
-      <div class="x-avatar">我</div>
-      <div class="x-compose-main">
-        <textarea class="x-compose-input" placeholder="发布你的回复…"></textarea>
-        <div class="x-compose-foot">
-          <span class="x-compose-hint">回复所有人</span>
-          <button class="x-submit" disabled>回复</button>
-        </div>
-      </div>
-    </div>
-    <div class="x-list">${listHtml}</div>
-    <div class="x-more">查看所有回复</div>
-  </div>`;
+  const listHtml = [xPostHtml(main), ...replies.map(r=>xPostHtml({name:r.name,handle:r.handle,text:r.text,likes:r.likes,dislikes:0,replies:0}))].join("");
+  return `<div class="x-page" data-x-module><div class="x-topbar"><span class="x-back">‹</span><div class="x-top-title">发帖</div><span></span></div><div class="x-compose"><div class="x-avatar">我</div><div class="x-compose-main"><textarea class="x-compose-input" placeholder="发布你的回复…"></textarea><div class="x-compose-foot"><span class="x-compose-hint">回复所有人</span><button class="x-submit" disabled>回复</button></div></div></div><div class="x-list">${listHtml}</div><div class="x-more">查看所有回复</div></div>`;
 }
 
-/* ================= [YOUTUBE] ================= */
 function ytCommentHtml({user, time="刚刚", text, likes=0, dislikes=0}){
   const handle = user.startsWith("@") ? user : "@" + user.replace(/\s+/g,"_");
-  return `<div class="yt-item">
-    <div class="yt-avatar">${escapeHtml(user.replace(/^@/,"").slice(0,1) || "U")}</div>
-    <div class="yt-main">
-      <div class="yt-meta-line">
-        <span class="yt-user">${escapeHtml(handle)}</span>
-        <span class="yt-time">${escapeHtml(time)}</span>
-      </div>
-      <div class="yt-text">${escapeHtml(text)}</div>
-      <div class="yt-actions">
-        <button class="yt-act like" data-base="${likes}">
-          <svg viewBox="0 0 24 24"><path d="M7 10v11H4V10h3zm4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count">${likes}</span>
-        </button>
-        <button class="yt-act dislike" data-base="${dislikes}">
-          <svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count">${dislikes}</span>
-        </button>
-        <button class="yt-reply-btn" data-handle="${escapeHtml(handle)}">回复</button>
-      </div>
-    </div>
-  </div>`;
+  return `<div class="yt-item"><div class="yt-avatar">${escapeHtml(user.replace(/^@/,"").slice(0,1)||"U")}</div><div class="yt-main"><div class="yt-meta-line"><span class="yt-user">${escapeHtml(handle)}</span><span class="yt-time">${escapeHtml(time)}</span></div><div class="yt-text">${escapeHtml(text)}</div><div class="yt-actions"><button class="yt-act like" data-base="${likes}"><svg viewBox="0 0 24 24"><path d="M7 10v11H4V10h3zm4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count">${likes}</span></button><button class="yt-act dislike" data-base="${dislikes}"><svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count">${dislikes}</span></button><button class="yt-reply-btn" data-handle="${escapeHtml(handle)}">回复</button></div></div></div>`;
 }
 
 function renderYoutube(lines){
@@ -1097,56 +623,24 @@ function renderYoutube(lines){
   raw.forEach((line, idx)=>{
     if(/^[-·]\s*/.test(line)){
       const p = splitParts(line.replace(/^[-·]\s*/,""));
-      const text = p[0] || "", user = p[1] || "匿名网友";
-      const likes = parseInt((p[2]||"0").replace(/[^\d]/g,""),10) || 0;
-      const time = p[3] || "刚刚";
-      comments.push({user, time, text, likes, dislikes:0});
+      comments.push({user:p[1]||"匿名网友", time:p[3]||"刚刚", text:p[0]||"", likes:parseInt((p[2]||"0").replace(/[^\d]/g,""),10)||0, dislikes:0});
       return;
     }
     if(idx === 0) return;
-    if(line && !/^（|^\(/.test(line)){
-      comments.push({user:"网友", time:"刚刚", text:line, likes:0, dislikes:0});
-    }
+    if(line && !/^（|^\(/.test(line)) comments.push({user:"网友", time:"刚刚", text:line, likes:0, dislikes:0});
   });
   const total = comments.length || 1;
-  return `<div class="yt-page" data-yt-module data-base-total="${total}">
-    <div class="yt-topbar">
-      <div class="yt-burger"><span></span><span></span><span></span></div>
-      <div class="yt-brand">
-        <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="yt-brand-txt">YouTube</span>
-      </div>
-      <div class="yt-search"><span>搜索</span><span class="cam">⌕</span></div>
-      <div class="yt-mic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg></div>
-      <span class="yt-dots">⋮</span>
-    </div>
-    <div class="yt-comments-head">
-      <strong class="yt-count-title">${total} 条评论</strong>
-      <span class="yt-sort">
-        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-        排序方式
-      </span>
-    </div>
-    <div class="yt-add">
-      <div class="yt-add-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></div>
-      <input class="yt-add-input" placeholder="添加评论...">
-      <button class="yt-send-btn" disabled>发送</button>
-    </div>
-    <div class="yt-list">${comments.map(ytCommentHtml).join("")}</div>
-  </div>`;
+  return `<div class="yt-page" data-yt-module><div class="yt-topbar"><div class="yt-burger"><span></span><span></span><span></span></div><div class="yt-brand"><span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="yt-brand-txt">YouTube</span></div><div class="yt-search"><span>搜索</span><span class="cam">⌕</span></div><div class="yt-mic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg></div><span class="yt-dots">⋮</span></div><div class="yt-comments-head"><strong class="yt-count-title">${total} 条评论</strong><span class="yt-sort"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>排序方式</span></div><div class="yt-add"><div class="yt-add-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></div><input class="yt-add-input" placeholder="添加评论..."><button class="yt-send-btn" disabled>发送</button></div><div class="yt-list">${comments.map(ytCommentHtml).join("")}</div></div>`;
 }
 
-/* ================= [NEWS] ================= */
 function renderNews(lines){
   const raw = lines.map(l=>l.trim()).filter(Boolean);
   let header = "NAVER 演艺 | 实时热搜";
   const items = [], comments = [];
   raw.forEach((line,i)=>{
-    if(line.startsWith("-")){comments.push(line.replace(/^-/,"").trim());return}
+    if(line.startsWith("-")){ comments.push(line.replace(/^-/,"").trim()); return; }
     const p = splitParts(line);
-    if(i === 0 && p.length >= 2 && /新闻|NAVER|QBS|门户|实时|热帖|媒体|演艺/i.test(p[0]) && !/浏览|评论/.test(p[1])){
-      header = p.join(" · "); return;
-    }
+    if(i === 0 && p.length >= 2 && /新闻|NAVER|QBS|门户|实时|热帖|媒体|演艺/i.test(p[0]) && !/浏览|评论/.test(p[1])){ header = p.join(" · "); return; }
     if(p.length >= 3) items.push({title:p[0], source:p[1], meta:p[2]});
     else if(p.length === 2) items.push({title:p[0], source:"演艺新闻", meta:p[1]});
     else items.push({title:line, source:"演艺新闻", meta:""});
@@ -1159,7 +653,7 @@ function renderNews(lines){
   return `<div class="news-window"><div class="news-header"><span>${escapeHtml(header)}</span><span>NEWS</span></div><div class="news-body">${htmlItems}${htmlComments}</div></div>`;
 }
 
-/* ================= 解析器 ================= */
+/* ================= 总解析 ================= */
 function parseContent(raw){
   const blocks = [];
   const re = /\[(SYSTEM|LYRIC|CHAT|NEWS|FORUM|YOUTUBE|BUBBLE|SNS|X)\]([\s\S]*?)\[\/\1\]/g;
@@ -1190,7 +684,6 @@ function parseContent(raw){
     } else out.push(chatBuf.join("\n"));
     chatBuf = [];
   };
-
   for(const line of lines){
     const cleanLine = line.replace(/^[“"']+|[”"']+$/g,"").trim();
     if(chatNames.test(cleanLine)) chatBuf.push(cleanLine);
@@ -1199,6 +692,14 @@ function parseContent(raw){
   if(chatBuf.length) flushChat();
   text = out.join("\n");
   text = escapeHtml(text);
+
+  // [BLOOD]...[/BLOOD] 特效 + 内部 [CRACK] 或 ||...||
+  text = text.replace(/\[BLOOD\]([\s\S]*?)\[\/BLOOD\]/g, (_, inner)=>{
+    const cracked = inner
+      .replace(/\[CRACK\]([\s\S]*?)\[\/CRACK\]/g, '<span class="crack">$1</span>')
+      .replace(/\|\|([\s\S]*?)\|\|/g, '<span class="crack">$1</span>');
+    return `<span class="blood">${cracked}</span>`;
+  });
 
   return text.split(/\n\s*\n+/).map(part=>{
     const t = part.trim();
@@ -1221,34 +722,14 @@ function parseContent(raw){
 
 /* ================= 封面图 ================= */
 const coverFallbackSvg = (()=>{
-  const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#050a12"/>
-        <stop offset="52%" stop-color="#0b1823"/>
-        <stop offset="78%" stop-color="#1b424c"/>
-        <stop offset="88%" stop-color="#b9a781"/>
-        <stop offset="100%" stop-color="#121a20"/>
-      </linearGradient>
-    </defs>
-    <rect width="600" height="800" fill="url(#g)"/>
-    <text x="300" y="405" text-anchor="middle" fill="#e5c48d"
-      font-family="Georgia,serif" font-size="48" font-weight="700" letter-spacing="3">THE DAWN</text>
-    <text x="300" y="446" text-anchor="middle" fill="#d5e0e6"
-      font-family="monospace" font-size="12" letter-spacing="2">HAPPY ENDING · V.1.0</text>
-  </svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050a12"/><stop offset="52%" stop-color="#0b1823"/><stop offset="78%" stop-color="#1b424c"/><stop offset="88%" stop-color="#b9a781"/><stop offset="100%" stop-color="#121a20"/></linearGradient></defs><rect width="600" height="800" fill="url(#g)"/><text x="300" y="405" text-anchor="middle" fill="#e5c48d" font-family="Georgia,serif" font-size="48" font-weight="700" letter-spacing="3">THE DAWN</text><text x="300" y="446" text-anchor="middle" fill="#d5e0e6" font-family="monospace" font-size="12" letter-spacing="2">HAPPY ENDING · V.1.0</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 })();
-
 const coverArtImg = document.getElementById("coverArtImg");
 coverArtImg.src = "cover.jpg";
-coverArtImg.onerror = function(){
-  this.onerror = null;
-  this.src = coverFallbackSvg;
-};
+coverArtImg.onerror = function(){ this.onerror = null; this.src = coverFallbackSvg; };
 
-/* ================= 页面状态 ================= */
+/* ================= 状态与页面控制 ================= */
 const coverPage = document.getElementById("coverPage");
 const readerLayout = document.getElementById("readerLayout");
 const chapterNav = document.getElementById("chapterNav");
@@ -1256,71 +737,41 @@ const drawerNav = document.getElementById("drawerNav");
 const contentEl = document.getElementById("chapterContent");
 const labelEl = document.getElementById("chapterLabel");
 const footerEl = document.getElementById("chapterFooter");
-
 const drawer = document.getElementById("drawer");
 const overlay = document.getElementById("overlay");
 const settingsModal = document.getElementById("settingsModal");
-
 const chapterOverlay = document.getElementById("chapterOverlay");
 const chapterPanel = document.getElementById("chapterPanel");
 const chapterList = document.getElementById("chapterList");
 
+let CHAPTERS = getAllChapters();
 let currentChapterId = null;
 
-/* 滚动锁 */
-function lockScroll(){
-  document.documentElement.classList.add("scroll-locked");
-  document.body.classList.add("scroll-locked");
-}
+function lockScroll(){ document.documentElement.classList.add("scroll-locked"); document.body.classList.add("scroll-locked"); }
 function unlockScrollIfNeeded(){
-  const anyOpen = chapterOverlay.classList.contains("open")
-    || settingsModal.classList.contains("show")
-    || drawer.classList.contains("open");
-  if(!anyOpen){
+  if(!chapterOverlay.classList.contains("open") && !settingsModal.classList.contains("show") && !drawer.classList.contains("open")){
     document.documentElement.classList.remove("scroll-locked");
     document.body.classList.remove("scroll-locked");
   }
 }
 
-/* 渲染章节弹窗卡片 + 动物图标 */
 function renderChapterModal(){
-  const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-  chapterList.innerHTML = chapters.map((c, idx)=>{
-    const title = (c.title || c.label || "").toUpperCase();
-    return `<button data-id="${c.id}">
-      <span>${escapeHtml(title)}</span>
-      ${getAnimalSvg(idx)}
-    </button>`;
+  chapterList.innerHTML = CHAPTERS.map((c, idx)=>{
+    const title = String(c.title || c.label || ("CHAPTER " + String(idx+1).padStart(2,"0"))).toUpperCase();
+    return `<button data-id="${escapeHtml(c.id || idx)}"><span>${escapeHtml(title)}</span>${getAnimalSvg(idx)}</button>`;
   }).join("");
-
   chapterList.querySelectorAll("button").forEach(btn=>{
-    btn.onclick = ()=>{
-      closeChapterModal();
-      loadChapter(btn.dataset.id);
-    };
+    btn.onclick = ()=>{ closeChapterModal(); loadChapter(btn.dataset.id); };
   });
 }
+function openChapterModal(){ renderChapterModal(); chapterOverlay.classList.add("open"); lockScroll(); chapterPanel.scrollTop = 0; }
+function closeChapterModal(){ chapterOverlay.classList.remove("open"); unlockScrollIfNeeded(); }
 
-function openChapterModal(){
-  renderChapterModal();
-  chapterOverlay.classList.add("open");
-  lockScroll();
-  chapterPanel.scrollTop = 0;
-}
-function closeChapterModal(){
-  chapterOverlay.classList.remove("open");
-  unlockScrollIfNeeded();
-}
-
-/* 侧栏目录渲染 */
 function renderSidebarNav(){
-  const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-  const html = chapters.map((c, idx)=>
-    `<a class="nav-item" data-id="${c.id}">
-      <span>${escapeHtml(c.title)}</span>
-      ${getAnimalSvg(idx)}
-    </a>`
-  ).join("");
+  const html = CHAPTERS.map((c, idx)=>{
+    const title = String(c.title || c.label || ("CHAPTER " + String(idx+1).padStart(2,"0")));
+    return `<a class="nav-item" data-id="${escapeHtml(c.id || idx)}"><span>${escapeHtml(title)}</span>${getAnimalSvg(idx)}</a>`;
+  }).join("");
   chapterNav.innerHTML = html;
   drawerNav.innerHTML = html;
   document.querySelectorAll(".nav-item").forEach(el=>{
@@ -1329,43 +780,35 @@ function renderSidebarNav(){
 }
 
 function showCover(){
-  coverPage.classList.remove("hidden");
-  readerLayout.classList.add("hidden");
-  closeDrawer(); closeSettings(); closeChapterModal();
-  unlockScrollIfNeeded();
+  coverPage.classList.remove("hidden"); readerLayout.classList.add("hidden");
+  closeDrawer(); closeSettings(); closeChapterModal(); unlockScrollIfNeeded();
   window.scrollTo({top:0,behavior:"instant"});
 }
 function showReader(){
-  coverPage.classList.add("hidden");
-  readerLayout.classList.remove("hidden");
-  closeDrawer(); closeSettings(); closeChapterModal();
-  unlockScrollIfNeeded();
+  coverPage.classList.add("hidden"); readerLayout.classList.remove("hidden");
+  closeDrawer(); closeSettings(); closeChapterModal(); unlockScrollIfNeeded();
 }
-
 function updateFooter(idx){
-  const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-  const prev = chapters[idx-1], next = chapters[idx+1];
+  const prev = CHAPTERS[idx-1], next = CHAPTERS[idx+1];
   footerEl.innerHTML = `
-    <button class="footer-btn ${prev?"":"disabled"}">← ${prev?escapeHtml(prev.title):"已是第一章"}</button>
-    <button class="footer-btn ${next?"":"disabled"}">${next?escapeHtml(next.title):"已是最后一章"} →</button>
+    <button class="footer-btn ${prev?"":"disabled"}">← ${prev?escapeHtml(prev.title||prev.label||""):"已是第一章"}</button>
+    <button class="footer-btn ${next?"":"disabled"}">${next?escapeHtml(next.title||next.label||""):"已是最后一章"} →</button>
   `;
   const btns = footerEl.querySelectorAll(".footer-btn");
   if(prev) btns[0].onclick = ()=>loadChapter(prev.id);
   if(next) btns[1].onclick = ()=>loadChapter(next.id);
 }
 
-/* ================= STYLE DEMO ================= */
 const DEMO_CHAPTER = {
   id:"demo", label:"STYLE DEMO", title:"STYLE DEMO",
-  content:`这里展示小说里会用到的特殊模块预览。
+  content:`特殊模块展示。
+
+[BLOOD]闵智宪那句被剪掉的话：[CRACK]“真正该被剪掉的，从来不是失误。”[/CRACK][/BLOOD]
 
 [SYSTEM]
 ▸ 任务送达
 ‘现实认知时刻！’
 接受现实吧。
-你现在不再是天才PD，而是《无名偶像大亨》的玩家。
-你成了一个无名偶像。
-
 接受现实 0/1
 成功时：获得‘快凉了的偶像’称号
 失败时：永远无法登出
@@ -1381,10 +824,7 @@ No 没必要感到恐惧
 [CHAT]
 林贤秀 / Blue Tiger
 我: 我们的作曲家大人，还没写完吗?
-我: 敲敲
-林贤秀: 你疯了吗?
 林贤秀: 你个疯子，完成了
-林贤秀: 吃完赶紧滚
 [/CHAT]
 
 [BUBBLE]
@@ -1399,14 +839,12 @@ THE DAWN | bubble
 看完最新一期水产市场路透我直接原地去世……成智源那个Trot嗓是怎么回事啊哈哈哈哈哈，徐浩允到底给破晓接了什么疯综艺？
 - 救命，我本来在喝水，听到“大蟹一公斤五万韩元”直接喷出来 | @blue_tiger_fan | 128 | 8分钟前
 - 成智源真的太努力了，不愧是当了七年练习生的人 | @saved_by_the_dawn | 94 | 5分钟前
-- 这剪辑节奏一看就是徐浩允的手笔，又疯又有记忆点 | @pd_watcher | 67 | 2分钟前
 [/X]
 
 [YOUTUBE]
 水产市场 Trot 综艺片段
 - 要疯了 | @晚霞一号 | 214 | 2分钟前
-- 啊受不了了，成智源怎么活得这么努力啊?呜呜呜呜呜呜呜呜呜哈哈哈哈哈哈哈哈哈 | @智源的声音教科书 | 892 | 5分钟前
-- 啊，这根本不是什么时事教养节目，纯粹是疯了一样的综艺剪辑啊，啊呜呜哈哈哈哈哈哈，我正又哭又笑呢…… | @综艺剪辑受害者 | 1204 | 8分钟前
+- 啊受不了了，成智源怎么活得这么努力啊? | @智源的声音教科书 | 892 | 5分钟前
 [/YOUTUBE]`
 };
 
@@ -1415,34 +853,27 @@ function loadChapter(id, isDemo=false){
   if(isDemo){
     labelEl.textContent = DEMO_CHAPTER.label;
     contentEl.innerHTML = parseContent(DEMO_CHAPTER.content);
-    footerEl.innerHTML = `
-      <button class="footer-btn" id="demoBackCover">← 返回封面</button>
-      <button class="footer-btn" id="demoGoFirst">开始第一章 →</button>
-    `;
+    footerEl.innerHTML = `<button class="footer-btn" id="demoBackCover">← 返回封面</button><button class="footer-btn" id="demoGoFirst">开始第一章 →</button>`;
     document.getElementById("demoBackCover").onclick = showCover;
-    document.getElementById("demoGoFirst").onclick = ()=>{
-      const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-      if(chapters[0]) loadChapter(chapters[0].id);
-    };
+    document.getElementById("demoGoFirst").onclick = ()=>{ if(CHAPTERS[0]) loadChapter(CHAPTERS[0].id); };
     document.querySelectorAll(".nav-item").forEach(a=>a.classList.remove("active"));
     currentChapterId = "demo";
     window.scrollTo({top:0,behavior:"instant"});
     return;
   }
-  const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-  const idx = chapters.findIndex(c=>c.id === id);
-  if(idx === -1) return;
-  const ch = chapters[idx];
-  labelEl.textContent = ch.label || ch.title;
-  contentEl.innerHTML = parseContent(ch.content);
+  let idx = CHAPTERS.findIndex(c=>String(c.id) === String(id));
+  if(idx === -1 && /^\d+$/.test(String(id))) idx = parseInt(id, 10);
+  if(idx === -1 || !CHAPTERS[idx]) return;
+  const ch = CHAPTERS[idx];
+  labelEl.textContent = ch.label || ch.title || "";
+  contentEl.innerHTML = parseContent(ch.content || "");
   updateFooter(idx);
-  document.querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active", a.dataset.id === id));
-  currentChapterId = id;
-  try{ localStorage.setItem("novel-last", id); }catch(e){}
+  document.querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active", String(a.dataset.id) === String(ch.id)));
+  currentChapterId = ch.id;
+  try{ localStorage.setItem("novel-last", ch.id); }catch(e){}
   window.scrollTo({top:0,behavior:"instant"});
 }
 
-/* ================= 抽屉 / 设置 / 主题 / 字号 ================= */
 function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("show"); lockScroll(); }
 function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("show"); unlockScrollIfNeeded(); }
 function openSettings(){ settingsModal.classList.add("show"); overlay.classList.add("show"); lockScroll(); }
@@ -1450,63 +881,49 @@ function closeSettings(){ settingsModal.classList.remove("show"); if(!drawer.cla
 overlay.onclick = ()=>{ closeDrawer(); closeSettings(); };
 
 document.getElementById("closeChapters").onclick = closeChapterModal;
-chapterOverlay.addEventListener("click", (e)=>{
-  if(e.target === chapterOverlay) closeChapterModal();
-});
-/* 阻止章节弹窗内滚动穿透到背景 */
+chapterOverlay.addEventListener("click", (e)=>{ if(e.target === chapterOverlay) closeChapterModal(); });
 chapterPanel.addEventListener("touchmove", (e)=>{ e.stopPropagation(); }, {passive:true});
 
 function setTheme(dark){
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   try{ localStorage.setItem("novel-theme", dark ? "dark" : "light"); }catch(e){}
 }
-function toggleTheme(){
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  setTheme(!isDark);
-}
+function toggleTheme(){ setTheme(document.documentElement.getAttribute("data-theme") !== "dark"); }
 const savedTheme = (()=>{ try{ return localStorage.getItem("novel-theme"); }catch(e){ return null; } })();
 if(savedTheme === "dark") setTheme(true);
 
 let readerSize = 16.5;
-try{
-  const s = parseFloat(localStorage.getItem("novel-size"));
-  if(s >= 14 && s <= 23) readerSize = s;
-}catch(e){}
+try{ const s = parseFloat(localStorage.getItem("novel-size")); if(s >= 14 && s <= 23) readerSize = s; }catch(e){}
 const sizeLabel = document.getElementById("fontSizeLabel");
 function applyReaderSize(){
   document.documentElement.style.setProperty("--reader-size", readerSize + "px");
-  sizeLabel.textContent = readerSize + "px";
+  if(sizeLabel) sizeLabel.textContent = readerSize + "px";
   try{ localStorage.setItem("novel-size", readerSize); }catch(e){}
 }
 applyReaderSize();
-
 document.getElementById("fontSmaller").onclick = ()=>{ if(readerSize>14){ readerSize-=0.5; applyReaderSize(); } };
 document.getElementById("fontBigger").onclick = ()=>{ if(readerSize<23){ readerSize+=0.5; applyReaderSize(); } };
 
 document.getElementById("coverNewGame").onclick = ()=>{
   let last = null; try{ last = localStorage.getItem("novel-last"); }catch(e){}
-  const chapters = (window.NOVEL && NOVEL.chapters) ? NOVEL.chapters : [];
-  if(last && chapters.some(c=>c.id===last)) loadChapter(last);
-  else if(chapters[0]) loadChapter(chapters[0].id);
+  if(last && CHAPTERS.some(c=>String(c.id) === String(last))) loadChapter(last);
+  else if(CHAPTERS[0]) loadChapter(CHAPTERS[0].id);
 };
 document.getElementById("coverChapters").onclick = openChapterModal;
 document.getElementById("coverStyleDemo").onclick = ()=>loadChapter("demo", true);
 document.getElementById("coverSettings").onclick = openSettings;
-
 document.getElementById("coverDawnBtn").onclick = toggleTheme;
 document.getElementById("coverSkyBtn").onclick = openSettings;
 document.getElementById("readerDawnBtn").onclick = toggleTheme;
 document.getElementById("readerSkyBtn").onclick = openSettings;
-
 document.getElementById("toggleThemeBtn").onclick = toggleTheme;
 document.getElementById("openTocFromSettings").onclick = ()=>{ closeSettings(); openChapterModal(); };
 document.getElementById("settingsClose").onclick = closeSettings;
-
 document.getElementById("backCoverBtn1").onclick = showCover;
 document.getElementById("backCoverBtn2").onclick = showCover;
 document.getElementById("backCoverBtn3").onclick = showCover;
 
-/* ================= 点赞/点踩互斥 ================= */
+/* ================= 点赞 / 回复 / 发评论 ================= */
 function handleReaction(container, likeSel, dislikeSel){
   container.addEventListener("click", (e)=>{
     const likeBtn = e.target.closest(likeSel);
@@ -1516,8 +933,7 @@ function handleReaction(container, likeSel, dislikeSel){
       const cnt = likeBtn.querySelector(".count");
       if(cnt) cnt.textContent = base + (active ? 1 : 0);
       if(active){
-        const parent = likeBtn.parentElement;
-        const d = parent.querySelector(dislikeSel);
+        const d = likeBtn.parentElement.querySelector(dislikeSel);
         if(d && d.classList.contains("active")){
           d.classList.remove("active");
           const dc = d.querySelector(".count");
@@ -1533,8 +949,7 @@ function handleReaction(container, likeSel, dislikeSel){
       const cnt = dislikeBtn.querySelector(".count");
       if(cnt) cnt.textContent = base + (active ? 1 : 0);
       if(active){
-        const parent = dislikeBtn.parentElement;
-        const l = parent.querySelector(likeSel);
+        const l = dislikeBtn.parentElement.querySelector(likeSel);
         if(l && l.classList.contains("active")){
           l.classList.remove("active");
           const lc = l.querySelector(".count");
@@ -1547,7 +962,6 @@ function handleReaction(container, likeSel, dislikeSel){
 handleReaction(document.body, ".x-act.like", ".x-act.dislike");
 handleReaction(document.body, ".yt-act.like", ".yt-act.dislike");
 
-/* ================= 回复与发评论 ================= */
 document.body.addEventListener("click", (e)=>{
   const xReply = e.target.closest(".x-act.reply");
   if(xReply){
@@ -1562,7 +976,6 @@ document.body.addEventListener("click", (e)=>{
       input.focus();
     }
   }
-
   const xSubmit = e.target.closest(".x-submit");
   if(xSubmit){
     const module = xSubmit.closest("[data-x-module]");
@@ -1571,15 +984,11 @@ document.body.addEventListener("click", (e)=>{
       const list = module.querySelector(".x-list");
       const text = input.value.trim();
       if(!text) return;
-      list.insertAdjacentHTML("afterbegin", xPostHtml({
-        name:"我", handle:"@me · 刚刚", text, likes:0, dislikes:0, replies:0
-      }));
-      input.value = "";
-      xSubmit.disabled = true;
+      list.insertAdjacentHTML("afterbegin", xPostHtml({name:"我", handle:"@me · 刚刚", text, likes:0, dislikes:0, replies:0}));
+      input.value = ""; xSubmit.disabled = true;
       module.querySelector(".x-compose-hint").textContent = "回复所有人";
     }
   }
-
   const ytReply = e.target.closest(".yt-reply-btn");
   if(ytReply){
     const module = ytReply.closest("[data-yt-module]");
@@ -1589,7 +998,6 @@ document.body.addEventListener("click", (e)=>{
       input.focus();
     }
   }
-
   const ytSend = e.target.closest(".yt-send-btn");
   if(ytSend){
     const module = ytSend.closest("[data-yt-module]");
@@ -1599,13 +1007,10 @@ document.body.addEventListener("click", (e)=>{
       const title = module.querySelector(".yt-count-title");
       const text = input.value.trim();
       if(!text) return;
-      list.insertAdjacentHTML("afterbegin", ytCommentHtml({
-        user:"我", time:"刚刚", text, likes:0, dislikes:0
-      }));
+      list.insertAdjacentHTML("afterbegin", ytCommentHtml({user:"我", time:"刚刚", text, likes:0, dislikes:0}));
       const current = parseInt((title.textContent || "1").replace(/[^\d]/g,""), 10) || 1;
       title.textContent = (current + 1) + " 条评论";
-      input.value = "";
-      ytSend.disabled = true;
+      input.value = ""; ytSend.disabled = true;
     }
   }
 });
@@ -1624,6 +1029,7 @@ document.body.addEventListener("input", (e)=>{
 });
 
 /* ================= 启动 ================= */
+CHAPTERS = getAllChapters();
 renderSidebarNav();
 renderChapterModal();
 showCover();
