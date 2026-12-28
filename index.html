@@ -20,15 +20,12 @@
     --mono:"JetBrains Mono",Consolas,monospace;
     --amber:#e5c48d;--cyan:#8fd7e3;--sky-blue:#96d7e6;
 
-    /* 闵智宪：暗金神谕 */
     --ora-gold-dark:#856424;--ora-gold-main:#b8903f;--ora-gold-light:#d9bd77;
     --ora-redact:#6b5220;--ora-redact-dark:#3d2e11;
 
-    /* X 日光 */
     --x-bg:#ffffff;--x-text:#0f1419;--x-muted:#536471;--x-border:#eff3f4;
     --x-input:#eff3f4;--x-avatar:#cfd9e0;--x-svg:#536471;
 
-    /* YouTube 日光 */
     --yt-bg:#ffffff;--yt-text:#0f0f0f;--yt-muted:#606060;--yt-border:#e5e5e5;
     --yt-avatar:#d9d9d9;
   }
@@ -40,11 +37,9 @@
     --ora-gold-dark:#9a7835;--ora-gold-main:#d1af62;--ora-gold-light:#f0d996;
     --ora-redact:#9c7c38;--ora-redact-dark:#5a4419;
 
-    /* X 夜光 */
     --x-bg:#000000;--x-text:#e7e9ea;--x-muted:#71767b;--x-border:#2f3336;
     --x-input:#202327;--x-avatar:#2f3e4e;--x-svg:#71767b;
 
-    /* YouTube 夜光 */
     --yt-bg:#0f0f0f;--yt-text:#f1f1f1;--yt-muted:#aaaaaa;--yt-border:#272727;
     --yt-avatar:#3b5b82;
   }
@@ -157,7 +152,7 @@
   html[data-theme="dark"] .footer-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
-  /* ================= 闵智宪：滞涩暗金神谕 ================= */
+  /* ================= 闵智宪：滚动触发的滞涩暗金神谕 ================= */
   .oracle-line{
     font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC",serif;
     font-size:20px;line-height:2.2;letter-spacing:.16em;
@@ -169,15 +164,22 @@
     background-size:260% 100%;
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     opacity:0;filter:blur(2.4px);transform:translateY(1px);
-    animation:sacredGold 14s ease-in-out infinite, sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
-    animation-delay:0s, var(--d,0s);
   }
   .oracle-redact{
     display:inline;font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400;
     color:var(--ora-redact);
     background:linear-gradient(180deg,var(--ora-redact) 0%,var(--ora-redact-dark) 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    opacity:0;filter:blur(2px);
+    opacity:0;filter:blur(2px);transform:translateY(1px);
+  }
+  /* 只有当 .oracle-line 滚入视口加 .in-view 后才开始播 */
+  .oracle-line.in-view .oracle-text{
+    animation:
+      sacredGold 14s ease-in-out infinite,
+      sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
+    animation-delay:0s, var(--d,0s);
+  }
+  .oracle-line.in-view .oracle-redact{
     animation:sacredStutter 2s cubic-bezier(.22,.61,.36,1) forwards;
     animation-delay:var(--d,0s);
   }
@@ -210,7 +212,6 @@
   .sys-status i{width:6px;height:6px;border-radius:50%;background:#1e8a55;box-shadow:0 0 7px rgba(30,138,85,.6);display:inline-block}
   .sys-line{margin:3px 0;white-space:pre-wrap;color:#12496b}
   .sys-title{color:#08344f;font-weight:700}
-  .sys-quote{color:#1f6a94}
   .sys-progress{margin:10px 0 7px;padding:7px 10px;border-radius:7px;background:rgba(70,160,210,.1);border:1px solid rgba(70,160,210,.28);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .sys-bar{flex:1;min-width:110px;height:7px;border-radius:99px;background:rgba(70,160,210,.18);overflow:hidden}
   .sys-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#3aa9d8,#4fd39a)}
@@ -269,7 +270,7 @@
   .news-comments{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f6f7f9;font-size:12.5px;line-height:1.6;color:#4a5260}
   html[data-theme="dark"] .news-comments{background:#242a34;color:#b6c0cf}
 
-  /* ================= X 模块：昼夜自适应，严格原文 ================= */
+  /* ================= X 模块 ================= */
   .x-page{
     width:100%;max-width:600px;margin:28px auto;
     background:var(--x-bg);color:var(--x-text);
@@ -299,7 +300,7 @@
   .x-submit{border:none;background:none;color:#1d9bf0;font-size:16px;font-weight:700;cursor:pointer;padding:0 4px}
   .x-submit:disabled{opacity:.35;cursor:not-allowed}
 
-  /* ================= YouTube 模块：昼夜自适应，严格原文 ================= */
+  /* ================= YouTube 模块 ================= */
   .yt-page{
     width:100%;max-width:600px;margin:28px auto;
     background:var(--yt-bg);color:var(--yt-text);
@@ -484,7 +485,6 @@
   <div class="setting-row"><span>页面</span><button class="setting-btn" id="backCoverBtn3">返回封面</button></div>
 </div>
 
-<!-- 多文件章节 -->
 <script src="book.js"></script>
 <script src="book2.js"></script>
 <script src="book3.js"></script>
@@ -534,7 +534,7 @@ function getAnimal(i){ return ANIMALS[i % ANIMALS.length]; }
 
 /* ================= 神谕暗金渲染 ================= */
 function renderOracle(raw){
-  const cleaned = raw.trim();
+  const cleaned = escapeHtml(raw.trim());
   const parts = cleaned.split(/(■+)/g).filter(Boolean);
   let step = 0;
   const html = parts.map(part=>{
@@ -548,6 +548,29 @@ function renderOracle(raw){
     return `<span class="oracle-text" style="--d:${delay}s">${part}</span>`;
   }).join("");
   return `<div class="oracle-line">${html}</div>`;
+}
+
+/* 滚动到哪句、哪句才开始播放神谕 */
+let oracleObserver = null;
+function setupOracleObserver(){
+  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
+  const lines = contentEl.querySelectorAll(".oracle-line");
+  if(!lines.length) return;
+
+  if(typeof IntersectionObserver === "undefined"){
+    lines.forEach(el=>el.classList.add("in-view"));
+    return;
+  }
+  oracleObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("in-view");
+        oracleObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+
+  lines.forEach(el=>oracleObserver.observe(el));
 }
 
 /* ================= 系统 / 歌词 / 聊天 / 泡泡 / 新闻 ================= */
@@ -612,7 +635,7 @@ function avatarSvg(){
   return `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>`;
 }
 
-/* ================= 原文解析：不编造名字，只用原文里有的 ================= */
+/* ================= 原文解析：不编造名字 ================= */
 function parseCommentLine(rawLine){
   let line = rawLine.trim();
   const isReply = /^[-·>↳]\s*/.test(line);
@@ -653,17 +676,9 @@ function xItemHtml(item){
       ${userHtml}
       <div class="x-text">${escapeHtml(item.text)}</div>
       <div class="x-actions">
-        <button class="x-act reply" type="button">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </button>
-        <button class="x-act like" data-base="${item.likes ?? 0}" type="button">
-          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="count">${likeCount}</span>
-        </button>
-        <button class="x-act dislike" data-base="0" type="button">
-          <svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count"></span>
-        </button>
+        <button class="x-act reply" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+        <button class="x-act like" data-base="${item.likes ?? 0}" type="button"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">${likeCount}</span></button>
+        <button class="x-act dislike" data-base="0" type="button"><svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count"></span></button>
       </div>
     </div>
   </div>`;
@@ -695,17 +710,9 @@ function ytItemHtml(item){
       ${userHtml}
       <div class="yt-text">${escapeHtml(item.text)}</div>
       <div class="yt-actions">
-        <button class="yt-act like" data-base="${item.likes ?? 0}" type="button">
-          <svg viewBox="0 0 24 24"><path d="M7 10v11H4V10h3zm4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count">${likeCount}</span>
-        </button>
-        <button class="yt-act dislike" data-base="0" type="button">
-          <svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg>
-          <span class="count"></span>
-        </button>
-        <button class="yt-act reply" type="button">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </button>
+        <button class="yt-act like" data-base="${item.likes ?? 0}" type="button"><svg viewBox="0 0 24 24"><path d="M7 10v11H4V10h3zm4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count">${likeCount}</span></button>
+        <button class="yt-act dislike" data-base="0" type="button"><svg viewBox="0 0 24 24"><path d="M17 14V3h3v11h-3zm-4 11a2 2 0 0 1-2-2v-7l4-6c.6-.9 2-.7 2.4.3l.8 2.7H19a2 2 0 0 1 2 2.3l-1.2 6.7A2 2 0 0 1 17.8 21H11z"/></svg><span class="count"></span></button>
+        <button class="yt-act reply" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
       </div>
     </div>
   </div>`;
@@ -761,10 +768,12 @@ function parseContent(raw){
     const id = blocks.length; blocks.push({type:"REDACT", content:c}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
 
-  text = text.replace(/【[^】\n]*■[^】\n]*】/g,(m)=>{
+  // 自动识别：含 ■ 或“那是你的位置”的【句子】→ 神谕暗金
+  text = text.replace(/【[^】\n]*(?:■|那是你的位置)[^】\n]*】/g,(m)=>{
     const id = blocks.length; blocks.push({type:"ORACLE", content:m}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
 
+  // 歌词
   text = text.replace(/【([^】]{3,300})】/g,(m,inner)=>{
     if(/砰|嚼|芒|Give me|Come to me|Second Chance|Ooh|I will|You can|Yeah|Oh|Baby|Love/i.test(inner)){
       const id = blocks.length; blocks.push({type:"LYRIC", content:inner}); return `\n\n[[BLOCK_${id}]]\n\n`;
@@ -796,7 +805,7 @@ function parseContent(raw){
   }).join("\n");
 }
 
-/* ================= 封面图替换 ================= */
+/* ================= 封面图 ================= */
 const coverFallbackSvg = (()=>{
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050a12"/><stop offset="52%" stop-color="#0b1823"/><stop offset="78%" stop-color="#1b424c"/><stop offset="88%" stop-color="#b9a781"/><stop offset="100%" stop-color="#121a20"/></linearGradient></defs><rect width="600" height="800" fill="url(#g)"/><text x="300" y="405" text-anchor="middle" fill="#e5c48d" font-family="Georgia,serif" font-size="48" font-weight="700" letter-spacing="3">THE DAWN</text><text x="300" y="446" text-anchor="middle" fill="#d5e0e6" font-family="monospace" font-size="12" letter-spacing="2">HAPPY ENDING · V.1.0</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -915,6 +924,7 @@ function renderSidebarNav(){
 
 function showCover(){
   coverPage.classList.remove("hidden"); readerLayout.classList.add("hidden");
+  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
   closeSettings(); closeChapterModal(); unlockScrollIfNeeded();
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -995,6 +1005,7 @@ function loadChapter(id, isDemo=false){
     document.querySelectorAll(".nav-item").forEach(a=>a.classList.remove("active"));
     currentChapterId = "demo";
     window.scrollTo({top:0,behavior:"instant"});
+    requestAnimationFrame(()=>setupOracleObserver());
     return;
   }
   let idx = CHAPTERS.findIndex(c=>String(c.id) === String(id));
@@ -1008,6 +1019,7 @@ function loadChapter(id, isDemo=false){
   currentChapterId = ch.id;
   try{ localStorage.setItem("novel-last", ch.id); }catch(e){}
   window.scrollTo({top:0,behavior:"instant"});
+  requestAnimationFrame(()=>setupOracleObserver());
 }
 
 function openSettings(){ settingsModal.classList.add("show"); overlay.classList.add("show"); lockScroll(); }
