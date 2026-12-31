@@ -152,6 +152,156 @@
   html[data-theme="dark"] .footer-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
+   /* ================= 红色系统警告 / 错误 + 撕裂 ================= */
+  .sys-warn, .sys-error{
+    position:relative;
+    margin:24px 0;
+    padding:14px 18px;
+    border-radius:8px;
+    background:linear-gradient(160deg,#180607,#100304);
+    border:1px solid #ff3b3b;
+    box-shadow:
+      0 0 0 1px rgba(255,59,59,.18) inset,
+      0 0 26px rgba(255,45,45,.22);
+    color:#ff7676;
+    font-family:var(--mono);
+    font-size:14.5px;
+    line-height:1.8;
+    overflow:hidden;
+  }
+  html[data-theme="dark"] .sys-warn,
+  html[data-theme="dark"] .sys-error{
+    background:linear-gradient(160deg,#220708,#100304);
+    border-color:#ff4d4d;
+    color:#ff8c8c;
+  }
+  .sys-warn::before, .sys-error::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,80,80,.045) 0 1px,
+      transparent 1px 4px
+    );
+  }
+  .sys-warn-tag, .sys-error-tag{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;letter-spacing:2px;font-weight:700;
+    color:#ff9a9a;margin-bottom:8px;
+    border-bottom:1px solid rgba(255,80,80,.22);
+    padding-bottom:6px;
+  }
+
+  .tear-text{
+    position:relative;
+    display:inline-block;
+    color:#ff7676;
+    font-family:var(--mono);
+    font-weight:700;
+    letter-spacing:1px;
+    white-space:pre-wrap;
+    isolation:isolate;
+  }
+  html[data-theme="dark"] .tear-text{color:#ff8c8c}
+  .tear-text::before,
+  .tear-text::after{
+    content:attr(data-text);
+    position:absolute;left:0;top:0;width:100%;
+    pointer-events:none;white-space:pre-wrap;
+  }
+  .tear-text::before{
+    color:#ff2b2b;
+    z-index:-1;
+    -webkit-mask-image:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,1) 0px,
+      rgba(0,0,0,1) 3px,
+      rgba(0,0,0,.15) 3px,
+      rgba(0,0,0,.15) 5px
+    );
+    mask-image:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,1) 0px,
+      rgba(0,0,0,1) 3px,
+      rgba(0,0,0,.15) 3px,
+      rgba(0,0,0,.15) 5px
+    );
+    animation:tearRed 1.5s infinite steps(1);
+  }
+  .tear-text::after{
+    color:#120202;
+    z-index:-2;
+    -webkit-mask-image:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,.25) 0px,
+      rgba(0,0,0,.25) 2px,
+      rgba(0,0,0,1) 2px,
+      rgba(0,0,0,1) 4px,
+      transparent 4px,
+      transparent 6px
+    );
+    mask-image:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,.25) 0px,
+      rgba(0,0,0,.25) 2px,
+      rgba(0,0,0,1) 2px,
+      rgba(0,0,0,1) 4px,
+      transparent 4px,
+      transparent 6px
+    );
+    animation:tearDark 1.5s infinite steps(1);
+  }
+  .tear-text > span{
+    display:inline;
+    animation:tearMain 1.5s infinite steps(1);
+    text-shadow:
+      1px 0 0 rgba(255,60,60,.35),
+      -1px 0 0 rgba(0,160,255,.18);
+  }
+  @keyframes tearMain{
+    0%{transform:translateX(0);opacity:1}
+    8%{transform:translateX(-1px);opacity:.96}
+    16%{transform:translateX(1px);opacity:.9}
+    24%{transform:translateX(0);opacity:1}
+    55%{transform:translateX(0);opacity:1}
+    62%{transform:translateX(2px);opacity:.88}
+    70%{transform:translateX(-1px);opacity:.95}
+    78%,100%{transform:translateX(0);opacity:1}
+  }
+  @keyframes tearRed{
+    0%{transform:translateX(-2px) skewX(-4deg);opacity:.75}
+    8%{transform:translateX(2px) skewX(3deg);opacity:.65}
+    16%{transform:translateX(-3px);opacity:.45}
+    24%{transform:translateX(0);opacity:.35}
+    55%{transform:translateX(-2px) skewX(-3deg);opacity:.7}
+    64%{transform:translateX(3px);opacity:.55}
+    72%{transform:translateX(-2px);opacity:.5}
+    80%,100%{transform:translateX(0);opacity:.35}
+  }
+  @keyframes tearDark{
+    0%{transform:translateX(2px) skewX(3deg);opacity:.75}
+    10%{transform:translateX(-2px) skewX(-3deg);opacity:.65}
+    18%{transform:translateX(3px);opacity:.45}
+    26%{transform:translateX(0);opacity:.35}
+    58%{transform:translateX(2px) skewX(2deg);opacity:.7}
+    66%{transform:translateX(-3px);opacity:.55}
+    74%{transform:translateX(2px);opacity:.45}
+    82%,100%{transform:translateX(0);opacity:.35}
+  }
+  .sys-progress-tear{
+    margin-top:6px;font-size:13px;color:#ff6b6b;letter-spacing:1px;
+  }
+  .sys-progress-tear .pct{
+    display:inline-block;position:relative;
+    animation:pctTear 1.2s infinite steps(1);
+  }
+  @keyframes pctTear{
+    0%{transform:translateX(0);opacity:1}
+    20%{transform:translateX(-2px);opacity:.6;text-shadow:2px 0 #ff2b2b}
+    35%{transform:translateX(2px);opacity:.85;text-shadow:-2px 0 #110000}
+    50%{transform:translateX(0);opacity:1}
+    68%{transform:translateX(-1px);opacity:.7;text-shadow:1px 0 #ff2b2b}
+    82%,100%{transform:translateX(0);opacity:1}
+  }
   /* ================= 闵智宪：滚动触发的滞涩暗金神谕 ================= */
   .oracle-line{
     font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC",serif;
@@ -585,6 +735,19 @@ function renderSystem(lines){
     return `<div class="sys-line">${escapeHtml(line)}</div>`;
   }).join("");
   return `<div class="system-window"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
+}
+ function renderWarnOrError(lines, type){
+  const raw = lines.map(l=>l.trim()).filter(Boolean).join("\n");
+  const isGlitch = /[?∂■]|E\s*RRO|度[:：]|ERROR/i.test(raw);
+  const inner = isGlitch
+    ? `<div class="sys-warn-line"><span class="tear-text" data-text="${escapeHtml(raw)}"><span>${escapeHtml(raw)}</span></span></div>`
+    : `<div class="sys-warn-line">${escapeHtml(raw)}</div>`;
+
+  const tag = type === "ERROR" ? "[ERROR]" : "[WARNING!]";
+  return `<div class="${type === 'ERROR' ? 'sys-error' : 'sys-warn'}">
+    <div class="${type === 'ERROR' ? 'sys-error-tag' : 'sys-warn-tag'}"><span>${tag}</span></div>
+    ${inner}
+  </div>`;
 }
 
 function renderLyric(lines){
