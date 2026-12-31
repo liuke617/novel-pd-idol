@@ -23,7 +23,10 @@
     --ora-gold-dark:#856424;--ora-gold-main:#b8903f;--ora-gold-light:#d9bd77;
     --ora-redact:#6b5220;--ora-redact-dark:#3d2e11;
 
-    --warn-bg:#180607;--warn-border:#ff3b3b;--warn-text:#ff7676;
+    /* 浅色系统警告：浅红底，低违和 */
+    --warn-bg:#fff2f2;--warn-bg2:#ffe5e5;
+    --warn-border:#e57373;--warn-text:#b71c1c;
+    --warn-tag:#c62828;--warn-tear-red:#d32f2f;--warn-tear-dark:#6b0000;
 
     --x-bg:#ffffff;--x-text:#0f1419;--x-muted:#536471;--x-border:#eff3f4;
     --x-input:#eff3f4;--x-avatar:#cfd9e0;--x-svg:#536471;
@@ -39,7 +42,9 @@
     --ora-gold-dark:#9a7835;--ora-gold-main:#d1af62;--ora-gold-light:#f0d996;
     --ora-redact:#9c7c38;--ora-redact-dark:#5a4419;
 
-    --warn-bg:#220708;--warn-border:#ff4d4d;--warn-text:#ff8c8c;
+    --warn-bg:#2a1012;--warn-bg2:#1f0a0c;
+    --warn-border:#ff4d4d;--warn-text:#ff9a9a;
+    --warn-tag:#ffb3b3;--warn-tear-red:#ff3b3b;--warn-tear-dark:#120202;
 
     --x-bg:#000000;--x-text:#e7e9ea;--x-muted:#71767b;--x-border:#2f3336;
     --x-input:#202327;--x-avatar:#2f3e4e;--x-svg:#71767b;
@@ -156,17 +161,17 @@
   html[data-theme="dark"] .footer-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
-  /* ================= 红色系统警告 / 错误 + 撕裂 ================= */
+  /* ================= 浅红系统警告 / 错误 + 撕裂 ================= */
   .sys-warn, .sys-error{
     position:relative;
     margin:24px 0;
     padding:14px 18px;
     border-radius:8px;
-    background:linear-gradient(160deg,var(--warn-bg),#100304);
+    background:linear-gradient(160deg,var(--warn-bg),var(--warn-bg2));
     border:1px solid var(--warn-border);
     box-shadow:
-      0 0 0 1px rgba(255,59,59,.18) inset,
-      0 0 26px rgba(255,45,45,.22);
+      0 0 0 1px rgba(229,115,115,.18) inset,
+      0 0 22px rgba(229,115,115,.16);
     color:var(--warn-text);
     font-family:var(--mono);
     font-size:14.5px;
@@ -177,15 +182,15 @@
     content:"";position:absolute;inset:0;pointer-events:none;
     background:repeating-linear-gradient(
       to bottom,
-      rgba(255,80,80,.045) 0 1px,
+      rgba(229,115,115,.045) 0 1px,
       transparent 1px 4px
     );
   }
   .sys-warn-tag, .sys-error-tag{
     display:flex;justify-content:space-between;align-items:center;
     font-size:11px;letter-spacing:2px;font-weight:700;
-    color:#ff9a9a;margin-bottom:8px;
-    border-bottom:1px solid rgba(255,80,80,.22);
+    color:var(--warn-tag);margin-bottom:8px;
+    border-bottom:1px solid rgba(229,115,115,.25);
     padding-bottom:6px;
   }
   .sys-warn-line{margin:4px 0;white-space:pre-wrap}
@@ -207,7 +212,7 @@
     pointer-events:none;white-space:pre-wrap;
   }
   .tear-text::before{
-    color:#ff2b2b;z-index:-1;
+    color:var(--warn-tear-red);z-index:-1;
     -webkit-mask-image:repeating-linear-gradient(
       to bottom,
       rgba(0,0,0,1) 0px,
@@ -225,7 +230,7 @@
     animation:tearRed 1.5s infinite steps(1);
   }
   .tear-text::after{
-    color:#120202;z-index:-2;
+    color:var(--warn-tear-dark);z-index:-2;
     -webkit-mask-image:repeating-linear-gradient(
       to bottom,
       rgba(0,0,0,.25) 0px,
@@ -246,7 +251,7 @@
     );
     animation:tearDark 1.5s infinite steps(1);
   }
-  .tear-text > span{
+  .tear-main-inner{
     display:inline;
     animation:tearMain 1.5s infinite steps(1);
     text-shadow:
@@ -283,21 +288,21 @@
     74%{transform:translateX(2px);opacity:.45}
     82%,100%{transform:translateX(0);opacity:.35}
   }
-  .sys-progress-tear{margin-top:6px;font-size:13px;color:#ff6b6b;letter-spacing:1px}
+  .sys-progress-tear{margin-top:6px;font-size:13px;color:var(--warn-tag);letter-spacing:1px}
   .sys-progress-tear .pct{
     display:inline-block;position:relative;
     animation:pctTear 1.2s infinite steps(1);
   }
   @keyframes pctTear{
     0%{transform:translateX(0);opacity:1}
-    20%{transform:translateX(-2px);opacity:.6;text-shadow:2px 0 #ff2b2b}
-    35%{transform:translateX(2px);opacity:.85;text-shadow:-2px 0 #110000}
+    20%{transform:translateX(-2px);opacity:.6;text-shadow:2px 0 var(--warn-tear-red)}
+    35%{transform:translateX(2px);opacity:.85;text-shadow:-2px 0 var(--warn-tear-dark)}
     50%{transform:translateX(0);opacity:1}
-    68%{transform:translateX(-1px);opacity:.7;text-shadow:1px 0 #ff2b2b}
+    68%{transform:translateX(-1px);opacity:.7;text-shadow:1px 0 var(--warn-tear-red)}
     82%,100%{transform:translateX(0);opacity:1}
   }
 
-  /* ================= 闵智宪：暗金神谕（原样保留） ================= */
+  /* ================= 闵智宪：滚动触发暗金神谕 ================= */
   .oracle-line{
     font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC",serif;
     font-size:20px;line-height:2.2;letter-spacing:.16em;
@@ -309,8 +314,6 @@
     background-size:260% 100%;
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     opacity:0;filter:blur(2.4px);transform:translateY(1px);
-    animation:sacredGold 14s ease-in-out infinite, sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
-    animation-delay:0s, var(--d,0s);
   }
   .oracle-redact{
     display:inline;
@@ -318,6 +321,12 @@
     background:linear-gradient(180deg,var(--ora-redact) 0%,var(--ora-redact-dark) 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     opacity:0;filter:blur(2px);transform:translateY(1px);
+  }
+  .oracle-line.in-view .oracle-text{
+    animation:sacredGold 14s ease-in-out infinite, sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
+    animation-delay:0s, var(--d,0s);
+  }
+  .oracle-line.in-view .oracle-redact{
     animation:sacredStutter 2s cubic-bezier(.22,.61,.36,1) forwards;
     animation-delay:var(--d,0s);
   }
@@ -700,13 +709,38 @@ function renderOracle(raw){
   return `<div class="oracle-line">${html}</div>`;
 }
 
-/* ================= 红色系统 WARN / ERROR ================= */
+/* ================= 浅红系统 WARN / ERROR ================= */
 function renderWarnOrError(lines, type){
-  const raw = lines.map(l=>l.trim()).filter(Boolean).join("\n");
+  let raw = lines.map(l=>l.trim()).filter(Boolean).join("\n");
+  raw = raw.replace(/^\[WARNING!\]\s*/i, "").replace(/^\[ERROR\]\s*/i, "").replace(/^\[E R R O R\]\s*/i, "");
+
   const isGlitch = /[?∂■]|E\s*RRO|度[:：]|ERROR/i.test(raw);
-  const inner = isGlitch
-    ? `<div class="sys-warn-line"><span class="tear-text" data-text="${escapeHtml(raw)}"><span>${escapeHtml(raw)}</span></span></div>`
-    : `<div class="sys-warn-line">${escapeHtml(raw)}</div>`;
+  let inner;
+
+  if(isGlitch){
+    let contentHtml;
+    if(type === "ERROR"){
+      // ERROR：每2~3个字符切换字体，模拟系统崩溃
+      const chunks = raw.match(/.{1,3}/gu) || [raw];
+      const fonts = [
+        "var(--mono)",
+        "'Courier New',monospace",
+        "'Noto Serif SC',serif",
+        "'Noto Sans SC',sans-serif",
+        "Consolas,monospace"
+      ];
+      contentHtml = chunks.map((chunk,idx)=>{
+        if(/^\s+$/.test(chunk)) return escapeHtml(chunk);
+        const f = fonts[idx % fonts.length];
+        return `<span style="font-family:${f}">${escapeHtml(chunk)}</span>`;
+      }).join("");
+    } else {
+      contentHtml = escapeHtml(raw);
+    }
+    inner = `<div class="sys-warn-line"><span class="tear-text" data-text="${escapeHtml(raw)}"><span class="tear-main-inner">${contentHtml}</span></span></div>`;
+  } else {
+    inner = `<div class="sys-warn-line">${escapeHtml(raw)}</div>`;
+  }
 
   const tag = type === "ERROR" ? "[ERROR]" : "[WARNING!]";
   return `<div class="${type === 'ERROR' ? 'sys-error' : 'sys-warn'}">
@@ -910,7 +944,7 @@ function parseContent(raw){
     const id = blocks.length; blocks.push({type:"ERROR", content:c}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
 
-  text = text.replace(/【[^】\n]*(?:■|那是你的位置|从容器中退下)[^】\n]*】/g,(m)=>{
+  text = text.replace(/[“"']?【[^】\n]*(?:■|那是你的位置|从容器中退下)[^】\n]*】[”"']?/g,(m)=>{
     const id = blocks.length; blocks.push({type:"ORACLE", content:m}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
 
@@ -1013,6 +1047,7 @@ const chapterList = document.getElementById("chapterList");
 
 let CHAPTERS = getAllChapters();
 let currentChapterId = null;
+let oracleObserver = null;
 
 function lockScroll(){ document.documentElement.classList.add("scroll-locked"); document.body.classList.add("scroll-locked"); }
 function unlockScrollIfNeeded(){
@@ -1063,6 +1098,25 @@ function renderSidebarNav(){
   });
 }
 
+function setupOracleObserver(){
+  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
+  const lines = contentEl.querySelectorAll(".oracle-line");
+  if(!lines.length) return;
+  if(typeof IntersectionObserver === "undefined"){
+    lines.forEach(el=>el.classList.add("in-view"));
+    return;
+  }
+  oracleObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("in-view");
+        oracleObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+  lines.forEach(el=>oracleObserver.observe(el));
+}
+
 function showCover(){
   coverPage.classList.remove("hidden"); readerLayout.classList.add("hidden");
   if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
@@ -1084,36 +1138,13 @@ function updateFooter(idx){
   if(next) btns[1].onclick = ()=>loadChapter(next.id);
 }
 
-/* 滚动触发神谕 */
-let oracleObserver = null;
-function setupOracleObserver(){
-  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
-  const lines = contentEl.querySelectorAll(".oracle-line");
-  if(!lines.length) return;
-  if(typeof IntersectionObserver === "undefined"){
-    lines.forEach(el=>el.classList.add("in-view"));
-    return;
-  }
-  oracleObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("in-view");
-        oracleObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
-  lines.forEach(el=>oracleObserver.observe(el));
-}
-
 const DEMO_CHAPTER = {
   id:"demo", label:"STYLE DEMO", title:"STYLE DEMO",
   content:`[WARN]
-[WARNING!]
 “玩E RRO 家 R??正在 ∂合??∂”
 [/WARN]
 
 [ERROR]
-[WARNING!]
 “ER玩■O∂正在 借■■??中∂!■”
 [/ERROR]
 
