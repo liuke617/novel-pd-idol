@@ -23,6 +23,8 @@
     --ora-gold-dark:#856424;--ora-gold-main:#b8903f;--ora-gold-light:#d9bd77;
     --ora-redact:#6b5220;--ora-redact-dark:#3d2e11;
 
+    --warn-bg:#180607;--warn-border:#ff3b3b;--warn-text:#ff7676;
+
     --x-bg:#ffffff;--x-text:#0f1419;--x-muted:#536471;--x-border:#eff3f4;
     --x-input:#eff3f4;--x-avatar:#cfd9e0;--x-svg:#536471;
 
@@ -36,6 +38,8 @@
 
     --ora-gold-dark:#9a7835;--ora-gold-main:#d1af62;--ora-gold-light:#f0d996;
     --ora-redact:#9c7c38;--ora-redact-dark:#5a4419;
+
+    --warn-bg:#220708;--warn-border:#ff4d4d;--warn-text:#ff8c8c;
 
     --x-bg:#000000;--x-text:#e7e9ea;--x-muted:#71767b;--x-border:#2f3336;
     --x-input:#202327;--x-avatar:#2f3e4e;--x-svg:#71767b;
@@ -152,28 +156,22 @@
   html[data-theme="dark"] .footer-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .footer-btn.disabled{opacity:.35;pointer-events:none}
 
-   /* ================= 红色系统警告 / 错误 + 撕裂 ================= */
+  /* ================= 红色系统警告 / 错误 + 撕裂 ================= */
   .sys-warn, .sys-error{
     position:relative;
     margin:24px 0;
     padding:14px 18px;
     border-radius:8px;
-    background:linear-gradient(160deg,#180607,#100304);
-    border:1px solid #ff3b3b;
+    background:linear-gradient(160deg,var(--warn-bg),#100304);
+    border:1px solid var(--warn-border);
     box-shadow:
       0 0 0 1px rgba(255,59,59,.18) inset,
       0 0 26px rgba(255,45,45,.22);
-    color:#ff7676;
+    color:var(--warn-text);
     font-family:var(--mono);
     font-size:14.5px;
     line-height:1.8;
     overflow:hidden;
-  }
-  html[data-theme="dark"] .sys-warn,
-  html[data-theme="dark"] .sys-error{
-    background:linear-gradient(160deg,#220708,#100304);
-    border-color:#ff4d4d;
-    color:#ff8c8c;
   }
   .sys-warn::before, .sys-error::before{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -190,18 +188,18 @@
     border-bottom:1px solid rgba(255,80,80,.22);
     padding-bottom:6px;
   }
+  .sys-warn-line{margin:4px 0;white-space:pre-wrap}
 
   .tear-text{
     position:relative;
     display:inline-block;
-    color:#ff7676;
+    color:var(--warn-text);
     font-family:var(--mono);
     font-weight:700;
     letter-spacing:1px;
     white-space:pre-wrap;
     isolation:isolate;
   }
-  html[data-theme="dark"] .tear-text{color:#ff8c8c}
   .tear-text::before,
   .tear-text::after{
     content:attr(data-text);
@@ -209,8 +207,7 @@
     pointer-events:none;white-space:pre-wrap;
   }
   .tear-text::before{
-    color:#ff2b2b;
-    z-index:-1;
+    color:#ff2b2b;z-index:-1;
     -webkit-mask-image:repeating-linear-gradient(
       to bottom,
       rgba(0,0,0,1) 0px,
@@ -228,8 +225,7 @@
     animation:tearRed 1.5s infinite steps(1);
   }
   .tear-text::after{
-    color:#120202;
-    z-index:-2;
+    color:#120202;z-index:-2;
     -webkit-mask-image:repeating-linear-gradient(
       to bottom,
       rgba(0,0,0,.25) 0px,
@@ -287,9 +283,7 @@
     74%{transform:translateX(2px);opacity:.45}
     82%,100%{transform:translateX(0);opacity:.35}
   }
-  .sys-progress-tear{
-    margin-top:6px;font-size:13px;color:#ff6b6b;letter-spacing:1px;
-  }
+  .sys-progress-tear{margin-top:6px;font-size:13px;color:#ff6b6b;letter-spacing:1px}
   .sys-progress-tear .pct{
     display:inline-block;position:relative;
     animation:pctTear 1.2s infinite steps(1);
@@ -302,7 +296,8 @@
     68%{transform:translateX(-1px);opacity:.7;text-shadow:1px 0 #ff2b2b}
     82%,100%{transform:translateX(0);opacity:1}
   }
-  /* ================= 闵智宪：滚动触发的滞涩暗金神谕 ================= */
+
+  /* ================= 闵智宪：暗金神谕（原样保留） ================= */
   .oracle-line{
     font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC",serif;
     font-size:20px;line-height:2.2;letter-spacing:.16em;
@@ -314,22 +309,15 @@
     background-size:260% 100%;
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     opacity:0;filter:blur(2.4px);transform:translateY(1px);
+    animation:sacredGold 14s ease-in-out infinite, sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
+    animation-delay:0s, var(--d,0s);
   }
   .oracle-redact{
-    display:inline;font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400;
-    color:var(--ora-redact);
+    display:inline;
+    font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400;
     background:linear-gradient(180deg,var(--ora-redact) 0%,var(--ora-redact-dark) 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     opacity:0;filter:blur(2px);transform:translateY(1px);
-  }
-  /* 只有当 .oracle-line 滚入视口加 .in-view 后才开始播 */
-  .oracle-line.in-view .oracle-text{
-    animation:
-      sacredGold 14s ease-in-out infinite,
-      sacredStutter 2.2s cubic-bezier(.22,.61,.36,1) forwards;
-    animation-delay:0s, var(--d,0s);
-  }
-  .oracle-line.in-view .oracle-redact{
     animation:sacredStutter 2s cubic-bezier(.22,.61,.36,1) forwards;
     animation-delay:var(--d,0s);
   }
@@ -348,7 +336,7 @@
     100%{opacity:1;filter:blur(0);transform:translateY(0)}
   }
 
-  /* ================= 系统 / 歌词 / 聊天 / 泡泡 / 新闻 ================= */
+  /* ================= 系统浅蓝屏 / 歌词 / KakaoTalk / 泡泡 / 新闻 ================= */
   .system-window{
     position:relative;margin:26px 0;padding:16px 18px 14px;border-radius:10px;
     background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.78),transparent 46%),linear-gradient(160deg,#eaf7fd 0%,#d4ecf8 100%);
@@ -405,8 +393,6 @@
   .b-artist-name{font-size:11.5px;font-weight:700;color:#222}
   .b-bubble{padding:9px 13px;border-radius:4px 16px 16px 16px;font-size:14px;line-height:1.48;background:#fff;color:#1d1d1f;white-space:pre-wrap;word-break:break-word}
   .bubble-row.fan .b-bubble{border-radius:16px 4px 16px 16px;background:#c8c3ee;color:#fff}
-  .bubble-inputbar{background:#fff;padding:8px 10px 12px;display:flex;align-items:center;border-top:1px solid #ececf0}
-  .b-input{flex:1;height:36px;border:1px solid #dcdfe6;border-radius:18px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#a0a4ad}
 
   .news-window{margin:26px 0;border-radius:12px;background:#fff;border:1px solid rgba(20,30,50,.12);overflow:hidden;font-family:var(--sans);color:#1e232c}
   html[data-theme="dark"] .news-window{background:#1e232d;color:#e2e6ef;border-color:rgba(255,255,255,.12)}
@@ -418,7 +404,6 @@
   .news-title{font-size:14.5px;font-weight:600;line-height:1.5;color:var(--ink)}
   .news-meta{font-size:11.5px;color:var(--muted);margin-top:4px}
   .news-comments{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f6f7f9;font-size:12.5px;line-height:1.6;color:#4a5260}
-  html[data-theme="dark"] .news-comments{background:#242a34;color:#b6c0cf}
 
   /* ================= X 模块 ================= */
   .x-page{
@@ -672,7 +657,22 @@ function escapeHtml(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
 
-/* ================= 动物：狼/兔/鹿/狐/犬 ================= */
+/* ================= 乱码清理 ================= */
+const GARBAGE_WORDS = ["屁梨","pili","Pili","PILI"];
+function cleanNovelText(str){
+  if(!str) return "";
+  let s = String(str);
+  s = s.replace(/[\u200B-\u200D\uFEFF\uFFFD]/g, "");
+  for(const w of GARBAGE_WORDS){
+    const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    s = s.replace(new RegExp(esc, "gi"), "");
+  }
+  s = s.replace(/[ \t]{2,}/g, " ");
+  s = s.replace(/\n{3,}/g, "\n\n");
+  return s;
+}
+
+/* ================= 动物图标 ================= */
 const ANIMALS = [
   `<svg class="animal-icon" viewBox="0 0 36 28" fill="none"><path d="M10.8 11.2L11.6 5.4L15 9.2M25.2 11.2L24.4 5.4L21 9.2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 14.6C10 10.8 12.8 9.4 16 9.4C19.2 9.4 22 10.8 22 14.6C22 17.2 20.6 19.2 18.6 20.1L17 21.4L15 20.2L13 21.4L11.4 20.1C9.4 19.2 10 17.2 10 14.6Z" stroke="currentColor" stroke-width="1.45" fill="rgba(233,207,162,.08)"/><circle cx="14" cy="14.4" r=".95" fill="currentColor"/><circle cx="18" cy="14.4" r=".95" fill="currentColor"/><path d="M15.2 16.4h1.6l-.8.9-.8-.9Z" fill="currentColor"/></svg>`,
   `<svg class="animal-icon" viewBox="0 0 36 28" fill="none"><path d="M11.4 11.4C10.4 5.6 11.8 2.6 13.4 5.4C14.3 7 14.4 9.4 14.2 11.2M18.2 11C18.6 5 20.6 2.4 21.6 5.6C22.1 7.4 21.4 9.6 20.6 11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.6 15.6C10.6 12 13.2 10.2 16.2 10.2C19.2 10.2 21.8 12 21.8 15.6C21.8 19 19.2 21 16.2 21C13.2 21 10.6 19 10.6 15.6Z" stroke="currentColor" stroke-width="1.45" fill="rgba(233,207,162,.08)"/><circle cx="14.2" cy="15.3" r=".95" fill="currentColor"/><circle cx="18.2" cy="15.3" r=".95" fill="currentColor"/><path d="M15.4 17.3Q16.2 18.2 17 17.3" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>`,
@@ -682,7 +682,7 @@ const ANIMALS = [
 ];
 function getAnimal(i){ return ANIMALS[i % ANIMALS.length]; }
 
-/* ================= 神谕暗金渲染 ================= */
+/* ================= 闵智宪：暗金神谕渲染 ================= */
 function renderOracle(raw){
   const cleaned = escapeHtml(raw.trim());
   const parts = cleaned.split(/(■+)/g).filter(Boolean);
@@ -700,43 +700,8 @@ function renderOracle(raw){
   return `<div class="oracle-line">${html}</div>`;
 }
 
-/* 滚动到哪句、哪句才开始播放神谕 */
-let oracleObserver = null;
-function setupOracleObserver(){
-  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
-  const lines = contentEl.querySelectorAll(".oracle-line");
-  if(!lines.length) return;
-
-  if(typeof IntersectionObserver === "undefined"){
-    lines.forEach(el=>el.classList.add("in-view"));
-    return;
-  }
-  oracleObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("in-view");
-        oracleObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
-
-  lines.forEach(el=>oracleObserver.observe(el));
-}
-
-/* ================= 系统 / 歌词 / 聊天 / 泡泡 / 新闻 ================= */
-function renderSystem(lines){
-  const html = lines.map(raw=>{
-    const line = raw.trim();
-    if(!line) return `<div style="height:6px"></div>`;
-    if(/^接受现实\s*\d+\s*\/\s*\d+/.test(line)) return `<div class="sys-progress"><span class="sys-title">${escapeHtml(line)}</span><div class="sys-bar"><span style="width:0%"></span></div></div>`;
-    if(/^成功时/.test(line)) return `<div class="sys-line sys-success">✔ ${escapeHtml(line)}</div>`;
-    if(/^失败时/.test(line)) return `<div class="sys-line sys-fail">✖ ${escapeHtml(line)}</div>`;
-    if(/任务送达|现实认知时刻|主线剧情|选项|属性|突发任务|任务完成|叮/.test(line)) return `<div class="sys-line sys-title">${escapeHtml(line)}</div>`;
-    return `<div class="sys-line">${escapeHtml(line)}</div>`;
-  }).join("");
-  return `<div class="system-window"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
-}
- function renderWarnOrError(lines, type){
+/* ================= 红色系统 WARN / ERROR ================= */
+function renderWarnOrError(lines, type){
   const raw = lines.map(l=>l.trim()).filter(Boolean).join("\n");
   const isGlitch = /[?∂■]|E\s*RRO|度[:：]|ERROR/i.test(raw);
   const inner = isGlitch
@@ -748,6 +713,20 @@ function renderSystem(lines){
     <div class="${type === 'ERROR' ? 'sys-error-tag' : 'sys-warn-tag'}"><span>${tag}</span></div>
     ${inner}
   </div>`;
+}
+
+/* ================= 系统浅蓝屏 ================= */
+function renderSystem(lines){
+  const html = lines.map(raw=>{
+    const line = raw.trim();
+    if(!line) return `<div style="height:6px"></div>`;
+    if(/^接受现实\s*\d+\s*\/\s*\d+/.test(line)) return `<div class="sys-progress"><span class="sys-title">${escapeHtml(line)}</span><div class="sys-bar"><span style="width:0%"></span></div></div>`;
+    if(/^成功时/.test(line)) return `<div class="sys-line sys-success">✔ ${escapeHtml(line)}</div>`;
+    if(/^失败时/.test(line)) return `<div class="sys-line sys-fail">✖ ${escapeHtml(line)}</div>`;
+    if(/任务送达|现实认知时刻|主线剧情|选项|属性|突发任务|任务完成|叮/.test(line)) return `<div class="sys-line sys-title">${escapeHtml(line)}</div>`;
+    return `<div class="sys-line">${escapeHtml(line)}</div>`;
+  }).join("");
+  return `<div class="system-window"><div class="sys-top"><span>SYSTEM // 无名偶像大亨</span><span class="sys-status"><i></i>ONLINE</span></div>${html}</div>`;
 }
 
 function renderLyric(lines){
@@ -798,14 +777,12 @@ function avatarSvg(){
   return `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>`;
 }
 
-/* ================= 原文解析：不编造名字 ================= */
 function parseCommentLine(rawLine){
   let line = rawLine.trim();
   const isReply = /^[-·>↳]\s*/.test(line);
   if(isReply) line = line.replace(/^[-·>↳]\s*/, "");
 
   let text = line, user = "", likes = null;
-
   if(line.includes("|")){
     const p = line.split("|").map(s=>s.trim()).filter(Boolean);
     if(p.length >= 2){
@@ -815,9 +792,7 @@ function parseCommentLine(rawLine){
       }
       text = p[0] || "";
       if(p.length >= 2) user = p.slice(1).join(" | ");
-    } else if(p.length === 1){
-      text = p[0];
-    }
+    } else if(p.length === 1) text = p[0];
   } else {
     const m = line.match(/^([^:：]{1,24})[:：]\s*(.+)$/);
     if(m && !/[，。！？,.!?]/.test(m[1])){
@@ -825,11 +800,9 @@ function parseCommentLine(rawLine){
       text = m[2].trim();
     }
   }
-
   return { text, user, likes, isReply };
 }
 
-/* ================= X ================= */
 function xItemHtml(item){
   const userHtml = item.user ? `<div class="x-user">${escapeHtml(item.user)}</div>` : "";
   const likeCount = item.likes === null ? "" : item.likes;
@@ -863,7 +836,6 @@ function renderX(lines){
   </div>`;
 }
 
-/* ================= YouTube ================= */
 function ytItemHtml(item){
   const userHtml = item.user ? `<div class="yt-user">${escapeHtml(item.user)}</div>` : "";
   const likeCount = item.likes === null ? "" : item.likes;
@@ -913,6 +885,7 @@ function renderNews(lines){
 
 /* ================= 总解析 ================= */
 function parseContent(raw){
+  raw = cleanNovelText(raw);
   const blocks = [];
   const re = /\[(SYSTEM|LYRIC|CHAT|NEWS|FORUM|YOUTUBE|BUBBLE|SNS|X)\]([\s\S]*?)\[\/\1\]/g;
   let text = raw.replace(re, (_,type,content)=>{
@@ -930,13 +903,17 @@ function parseContent(raw){
   text = text.replace(/\[REDACT\]([\s\S]*?)\[\/REDACT\]/g,(_,c)=>{
     const id = blocks.length; blocks.push({type:"REDACT", content:c}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
+  text = text.replace(/\[WARN\]([\s\S]*?)\[\/WARN\]/g,(_,c)=>{
+    const id = blocks.length; blocks.push({type:"WARN", content:c}); return `\n\n[[BLOCK_${id}]]\n\n`;
+  });
+  text = text.replace(/\[ERROR\]([\s\S]*?)\[\/ERROR\]/g,(_,c)=>{
+    const id = blocks.length; blocks.push({type:"ERROR", content:c}); return `\n\n[[BLOCK_${id}]]\n\n`;
+  });
 
-  // 自动识别：含 ■ 或“那是你的位置”的【句子】→ 神谕暗金
-  text = text.replace(/【[^】\n]*(?:■|那是你的位置)[^】\n]*】/g,(m)=>{
+  text = text.replace(/【[^】\n]*(?:■|那是你的位置|从容器中退下)[^】\n]*】/g,(m)=>{
     const id = blocks.length; blocks.push({type:"ORACLE", content:m}); return `\n\n[[BLOCK_${id}]]\n\n`;
   });
 
-  // 歌词
   text = text.replace(/【([^】]{3,300})】/g,(m,inner)=>{
     if(/砰|嚼|芒|Give me|Come to me|Second Chance|Ooh|I will|You can|Yeah|Oh|Baby|Love/i.test(inner)){
       const id = blocks.length; blocks.push({type:"LYRIC", content:inner}); return `\n\n[[BLOCK_${id}]]\n\n`;
@@ -963,6 +940,8 @@ function parseContent(raw){
       if(b.type==="ORACLE") return renderOracle(b.content);
       if(b.type==="GOLD") return `<div class="oracle-line">${renderOracle(b.content)}</div>`;
       if(b.type==="REDACT") return `<div class="oracle-line"><span class="oracle-redact" style="--d:.1s">${escapeHtml(b.content)}</span></div>`;
+      if(b.type==="WARN") return renderWarnOrError(ls, "WARN");
+      if(b.type==="ERROR") return renderWarnOrError(ls, "ERROR");
     }
     return `<p>${t.replace(/\n/g,"<br>")}</p>`;
   }).join("\n");
@@ -978,7 +957,6 @@ const coverArtImg = document.getElementById("coverArtImg");
 function loadCoverImage(){
   const saved = (()=>{ try{ return localStorage.getItem("novel-cover-data"); }catch(e){ return null; } })();
   if(saved){ coverArtImg.src = saved; return; }
-
   const candidates = ["cover.jpg","cover.jpeg","cover.png","cover.webp"];
   let idx = 0;
   const tryNext = ()=>{
@@ -1020,7 +998,7 @@ document.getElementById("coverUpload").addEventListener("change", e=>{
   reader.readAsDataURL(file);
 });
 
-/* ================= 状态与页面控制 ================= */
+/* ================= 页面状态 ================= */
 const coverPage = document.getElementById("coverPage");
 const readerLayout = document.getElementById("readerLayout");
 const chapterNav = document.getElementById("chapterNav");
@@ -1106,13 +1084,46 @@ function updateFooter(idx){
   if(next) btns[1].onclick = ()=>loadChapter(next.id);
 }
 
+/* 滚动触发神谕 */
+let oracleObserver = null;
+function setupOracleObserver(){
+  if(oracleObserver){ oracleObserver.disconnect(); oracleObserver = null; }
+  const lines = contentEl.querySelectorAll(".oracle-line");
+  if(!lines.length) return;
+  if(typeof IntersectionObserver === "undefined"){
+    lines.forEach(el=>el.classList.add("in-view"));
+    return;
+  }
+  oracleObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("in-view");
+        oracleObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+  lines.forEach(el=>oracleObserver.observe(el));
+}
+
 const DEMO_CHAPTER = {
   id:"demo", label:"STYLE DEMO", title:"STYLE DEMO",
-  content:`【你的■■在这里■。】
+  content:`[WARN]
+[WARNING!]
+“玩E RRO 家 R??正在 ∂合??∂”
+[/WARN]
 
-【你的■■是对的。】
+[ERROR]
+[WARNING!]
+“ER玩■O∂正在 借■■??中∂!■”
+[/ERROR]
 
-【那是你的位置。】
+[ORACLE]【你的■■在这里■。】[/ORACLE]
+
+[ORACLE]【你的■■是对的。】[/ORACLE]
+
+[ORACLE]【那是你的位置。】[/ORACLE]
+
+[ORACLE]【从容器中退下。】[/ORACLE]
 
 [SYSTEM]
 ▸ 任务送达
@@ -1147,13 +1158,12 @@ THE DAWN | bubble
 看完最新一期水产市场路透我直接原地去世……成智源那个Trot嗓是怎么回事啊哈哈哈哈哈，徐浩允到底给破晓接了什么疯综艺？
 - 救命，我本来在喝水，听到“大蟹一公斤五万韩元”直接喷出来 | 晚霞A | 128
 - 成智源真的太努力了，不愧是当了七年练习生的人 | 晚霞B | 94
-- 这剪辑节奏一看就是徐浩允的手笔，又疯又有记忆点 | 晚霞C | 67
 [/X]
 
 [YOUTUBE]
 - 要疯了 | 214
-- 啊受不了了，成智源怎么活得这么努力啊?呜呜呜呜呜呜呜呜呜哈哈哈哈哈哈哈哈哈 | 892
-- 啊，这根本不是什么时事教养节目，纯粹是疯了一样的综艺剪辑啊，啊呜呜哈哈哈哈哈哈，我正又哭又笑呢…… | 1204
+- 啊受不了了，成智源怎么活得这么努力啊? | 892
+- 啊，这根本不是什么时事教养节目，纯粹是疯了一样的综艺剪辑啊…… | 1204
 [/YOUTUBE]`
 };
 
@@ -1188,7 +1198,6 @@ function loadChapter(id, isDemo=false){
 function openSettings(){ settingsModal.classList.add("show"); overlay.classList.add("show"); lockScroll(); }
 function closeSettings(){ settingsModal.classList.remove("show"); overlay.classList.remove("show"); unlockScrollIfNeeded(); }
 overlay.onclick = closeSettings;
-
 document.getElementById("closeChapters").onclick = closeChapterModal;
 chapterOverlay.addEventListener("click", (e)=>{ if(e.target === chapterOverlay) closeChapterModal(); });
 chapterPanel.addEventListener("touchmove", (e)=>{ e.stopPropagation(); }, {passive:true});
