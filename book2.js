@@ -32604,19 +32604,24 @@ Do you want me to repeat?】
 ——呕，鲜血涌上了胸口。
 `
     },
-       {
-      id: "ch225",
-      label: "Chapter 225",
-      title: "Chapter 225",
-      content: `[SYSTEM]
+      {
+    id: "ch225",
+    label: "Chapter 225",
+    title: "Chapter 225",
+    content: `[WARN]
 [WARNING!]
 “玩E RRO 家 R??正在 ∂合??∂”
+[/WARN]
+
+[ERROR]
 [WARNING!]
 “ER玩■O∂正在 借■■??中∂!■”
-[WARNING!]
-[/SYSTEM]
+[/ERROR]
 
+[ERROR]
+[WARNING!]
 “……该死，操!”
+[/ERROR]
 
 弹出错误提示的系统窗口在洒出一片血色后，再次疯狂地响起了警告。
 
@@ -32636,10 +32641,11 @@ Do you want me to repeat?】
 
 休息一会儿就会好转的。
 
-[SYSTEM]
 叮!
+
+[WARN]
 “玩∂正在 借■■??中∂。”
-[/SYSTEM]
+[/WARN]
 
 咳，鲜血违背意志地从口中涌出。
 
@@ -32647,9 +32653,9 @@ Do you want me to repeat?】
 
 想着是不是该叫经纪人来，但又觉得会被立刻拉去医院，所以无法轻易行动。再说要打车的话，衣服上到处顺着血迹，样子看起来实在太可疑了。
 
-[SYSTEM]
+[WARN]
 “玩家正在 ∂进行∂吗??∂”
-[/SYSTEM]
+[/WARN]
 
 不，即便不是那样，以这种状态又能去哪儿呢。
 
@@ -32659,10 +32665,13 @@ Do you want me to repeat?】
 
 脑海里的思绪一直在原地打转。
 
-[SYSTEM]
+[WARN]
 “主线剧情■ 57% 超■中。”
+[/WARN]
+
+[WARN]
 “人物‘成■元’对 ■■李■ 意■─”
-[/SYSTEM]
+[/WARN]
 
 看着每况愈下的身体状况，这不是躲起来硬撑就能解决的事。
 
@@ -32770,16 +32779,17 @@ Do you want me to repeat?】
 
 闵智宪急忙把我转过身按倒。
 
-[SYSTEM]
-“【填■空虚肉身的碎片啊。】”
-[/SYSTEM]
+[ORACLE]“【填■空虚肉身的碎片啊。】”[/ORACLE]
 
 剧烈摩擦地面的轮胎，湛蓝的天空。
 
-[SYSTEM]
+[WARN]
 [WARNING!]
+[/WARN]
+
+[WARN]
 [WARNING!]
-[/SYSTEM]
+[/WARN]
 
 身体倾向一侧，滋滋作响的收音机，急促转动的……
 
@@ -32803,22 +32813,21 @@ Do you want me to repeat?】
 
 接着，他从牙缝里艰难地挤出几个字。
 
-[SYSTEM]
-“【你的■■在这里■。】”
-[/SYSTEM]
+[ORACLE]“【你的■■在这里■。】”[/ORACLE]
 
-[SYSTEM]
+[WARN]
 [WARNING!]
-[/SYSTEM]
+[/WARN]
 
 ──急促地……转动的方向盘。
 
 我猛地睁开了眼。
 
-[SYSTEM]
-“【你的■■是对的。】”
+[ORACLE]“【你的■■是对的。】”[/ORACLE]
+
+[WARN]
 [WARN─….]
-[/SYSTEM]
+[/WARN]
 
 没错，方向盘。
 
@@ -32834,15 +32843,11 @@ Do you want me to repeat?】
 
 而且最关键的是，现在呈现在我面前的车祸细节，竟然清晰到了恐怖的地步。
 
-[SYSTEM]
-“【那是你的位置。】”
-[/SYSTEM]
+[ORACLE]“【那是你的位置。】”[/ORACLE]
 
 听不到父母的惨叫声。
 
-[SYSTEM]
 [─────.]
-[/SYSTEM]
 
 所有的声音都戛然而止。
 
@@ -32850,9 +32855,7 @@ Do you want me to repeat?】
 
 至今为止因为愚蠢而忽略掉的真相如潮水般涌入脑海。与此同时，那些像断线圆点般的事件也连接在了一起。
 
-[SYSTEM]
 “可以为你清除记忆。”
-[/SYSTEM]
 
 那个说可以清除记忆的系统。
 
@@ -32888,12 +32891,15 @@ Do you want me to repeat?】
 
 “——听好了。”
 
-[SYSTEM]
+[ERROR]
 [E R R O R]
 “系统正在发生冲突。”
+[/ERROR]
+
+[ERROR]
 [E R R O R]
 “X?度:3?1%??”
-[/SYSTEM]
+[/ERROR]
 
 “我要杀哥一次，把你送进无意识境地。”
 
@@ -32913,11 +32919,14 @@ Do you want me to repeat?】
 
 “你就当成是在重启。那是哥现在能活下去的唯一办法。”
 
-[SYSTEM]
+[ERROR]
 [E R R O R]
+[/ERROR]
+
+[ERROR]
 [E R R O R]
 “X?度:2?4%??”
-[/SYSTEM]
+[/ERROR]
 
 “时间紧迫，我简单说一下。现在哥的体内，一些不明物正紧紧纠缠在一起。所以才会闹成这样。”
 
@@ -32953,9 +32962,7 @@ Do you want me to repeat?】
 
 啪。
 
-[SYSTEM]
-“【从容器中退下。】”
-[/SYSTEM]
+[ORACLE]“【从容器中退下。】”[/ORACLE]
 
 意识断线了。
 
@@ -33041,8 +33048,7 @@ Do you want me to repeat?】
 
 “徐制作人?”
 
-就在那天的第二天。
-`
-    } 
+就在那天的第二天。`
+  }
   ]
 };
